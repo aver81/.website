@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aayush Verma &ndash; Data Engineer & ML Engineer</title>
+<title>Aayush Verma &ndash; Data Scientist &amp; ML Engineer</title>
+<meta name="description" content="Aayush Verma is a Data Scientist and ML Engineer. MS in Data Science from the University of Maryland, College Park, completed May 2026. Portfolio covering search, NLP, and production machine learning." />
+<!-- TODO: replace https://TODO-VERCEL-URL/ with the live Vercel deployment (canonical and og:url). -->
+<link rel="canonical" href="https://TODO-VERCEL-URL/" />
+<meta property="og:title" content="Aayush Verma – Data Scientist &amp; ML Engineer" />
+<meta property="og:description" content="Portfolio of Aayush Verma, Data Scientist and ML Engineer. MS in Data Science, University of Maryland (May 2026)." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://TODO-VERCEL-URL/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Aayush Verma – Data Scientist &amp; ML Engineer" />
+<meta name="twitter:description" content="Portfolio of Aayush Verma, Data Scientist and ML Engineer. MS in Data Science, University of Maryland (May 2026)." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2305070b'/%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='3.5' fill='none' stroke='%2300d9ff' stroke-width='1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,monospace' font-size='12' font-weight='700' fill='%2300d9ff'%3EAV%3C/text%3E%3C/svg%3E" />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
   :root {
@@ -98,6 +109,50 @@
     transition: all 0.2s !important;
   }
   .nav-cta:hover { background: rgba(0,217,255,0.08) !important; border-color: var(--accent) !important; }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 42px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid rgba(0,217,255,0.3);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .nav-toggle-bar {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--accent);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  .nav-toggle:hover { background: rgba(0,217,255,0.08); border-color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   /* -- HERO -- */
   .hero {
@@ -503,7 +558,7 @@
     font-weight: 600;
     font-size: 17px;
     letter-spacing: -0.2px;
-    margin-bottom: 12px;
+    margin: 0 0 12px;
     color: var(--text);
   }
   .project-desc { font-size: 12.5px; color: var(--muted2); line-height: 1.75; flex: 1; margin-bottom: 18px; }
@@ -649,7 +704,23 @@
   /* -- RESPONSIVE -- */
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
-    .nav-links { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px 0 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links a { display: block; padding: 14px 24px; }
+    .nav-links .nav-cta { margin: 8px 24px; text-align: center; }
     .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
     .hero-right { display: none; }
     .section-wrap { padding: 60px 24px; }
@@ -691,15 +762,36 @@
     transition: filter 0.2s;
   }
   .edu-card:hover .edu-logo { filter: brightness(1.1); }
+  .exp-logo-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: rgba(0,217,255,0.08);
+    border: 1px solid rgba(0,217,255,0.22);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
 
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <a class="nav-logo" href="#">AV_</a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+  </button>
+  <ul class="nav-links" id="site-nav">
     <li><a href="#skills">Stack</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -708,6 +800,7 @@
   </ul>
 </nav>
 
+<main id="content">
 <!-- HERO -->
 <div class="hero">
   <div class="hero-bg-grid"></div>
@@ -717,7 +810,7 @@
   <div class="hero-left">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
-      Available &middot; Data Engineer &amp; ML Engineer &middot; College Park, MD
+      Available &middot; Data Scientist &amp; ML Engineer &middot; College Park, MD
     </div>
     <h1>
       <span class="name-line">Aayush</span>
@@ -740,14 +833,15 @@
         <div class="stat-label">SKUs Optimised</div>
       </div>
       <div class="stat">
-        <div class="stat-val">4.<span>0</span></div>
+        <div class="stat-val">3.<span>97</span></div>
         <div class="stat-label">MS GPA</div>
       </div>
     </div>
     <div class="hero-ctas">
       <a href="mailto:aver23@umd.edu" class="btn btn-primary">Email Me</a>
-      <a href="https://github.com/aver81" target="_blank" class="btn btn-outline">GitHub</a>
-      <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" class="btn btn-outline">in LinkedIn</a>
+      <a href="/resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">in LinkedIn</a>
     </div>
   </div>
 
@@ -758,14 +852,14 @@
         <span class="t-title">aayush_verma.py</span>
       </div>
       <div class="terminal-body">
-        <div class="t-line"><span class="t-comment"># Data Engineer & ML Engineer</span></div>
+        <div class="t-line"><span class="t-comment"># Data Scientist &amp; ML Engineer</span></div>
         <div class="t-blank"></div>
         <div class="t-line"><span class="t-key">profile</span><span class="t-cmd"> = {</span></div>
         <div class="t-line"><span class="t-out"><span class="t-str">"name"</span>: <span class="t-str">"Aayush Verma"</span>,</span></div>
-        <div class="t-line"><span class="t-out"><span class="t-str">"role"</span>: <span class="t-str">"Data Eng / DS / MLE"</span>,</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-str">"role"</span>: <span class="t-str">"Data Scientist &amp; ML Engineer"</span>,</span></div>
         <div class="t-line"><span class="t-out"><span class="t-str">"location"</span>: <span class="t-str">"College Park, MD"</span>,</span></div>
         <div class="t-line"><span class="t-out"><span class="t-str">"work_auth"</span>: <span class="t-str">"OPT / STEM OPT eligible"</span>,</span></div>
-        <div class="t-line"><span class="t-out"><span class="t-str">"gpa"</span>: <span class="t-num">4.0</span>,</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-str">"gpa"</span>: <span class="t-num">3.97</span>,</span></div>
         <div class="t-line"><span class="t-out"><span class="t-str">"open_to_work"</span>: <span class="t-val">True</span>,</span></div>
         <div class="t-blank"></div>
         <div class="t-line"><span class="t-out"><span class="t-str">"stack"</span>: [</span></div>
@@ -843,11 +937,32 @@
   <h2 class="section-title reveal">Work Experience</h2>
   <div class="exp-list">
 
-    <!-- CausifyAI - most recent, Jan 2026-Present -->
+    <!-- Future Today - most recent -->
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-header-inner">
+          <span class="exp-logo-text" aria-hidden="true">FT</span>
+          <div class="exp-company">Future Today</div>
+        </div>
+        <span class="exp-period">Sep 2026 &ndash; Present</span>
+      </div>
+      <div class="exp-role">// Software Engineer Intern</div>
+      <ul class="exp-bullets">
+        <li>Independently leads a <strong>Python search-engine revamp</strong> using E5 and BGE-M3 embeddings, with two-stage retrieval and a BGE cross-encoder reranker.</li>
+        <li>Built <strong>evaluation and error-analysis workflows</strong> across 15,000+ real user queries.</li>
+        <li>Improved <strong>search accuracy from 65.9% to 75.3%</strong>.</li>
+      </ul>
+      <div class="exp-impact-pills">
+        <span class="impact-pill">Accuracy 65.9% &rarr; 75.3%</span>
+        <span class="impact-pill">15,000+ queries</span>
+      </div>
+    </div>
+
+    <!-- CausifyAI - May 2025 to May 2026 -->
     <div class="exp-item reveal">
       <div class="exp-header">
         <div class="exp-header-inner"><img class="exp-logo" src="data:image/png;base64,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" alt="Causify"/><div class="exp-company">CausifyAI - University of Maryland</div></div>
-        <span class="exp-period">Jan 2026 &ndash; Present</span>
+        <span class="exp-period">May 2025 &ndash; May 2026</span>
       </div>
       <div class="exp-role">// Academic Research &middot; College Park, MD</div>
       <ul class="exp-bullets">
@@ -924,31 +1039,31 @@
   <div class="projects-grid">
     <div class="project-card reveal">
       <div class="project-num">01</div>
-      <div class="project-title">A/B Testing & Causal Inference</div>
+      <h3 class="project-title">A/B Testing & Causal Inference</h3>
       <div class="project-desc">Python-based framework for experiment analysis using Difference-in-Differences, fixed effects regression, and covariate adjustment to rigorously estimate treatment effects and validate intervention impact.</div>
       <div class="project-tech"><span>Python</span><span>DiD</span><span>Fixed Effects</span><span>Hypothesis Testing</span></div>
-      <a href="https://github.com/aver81/AB-testing-Experiment" target="_blank" class="project-link">View on GitHub &rarr;</a>
+      <a href="https://github.com/aver81/AB-testing-Experiment" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
     </div>
     <div class="project-card reveal">
       <div class="project-num">02</div>
-      <div class="project-title">GenAI Applications Suite</div>
+      <h3 class="project-title">GenAI Applications Suite</h3>
       <div class="project-desc">Collection of GenAI apps spanning RAG document QA, agentic chatbots, F1 analytics, and summarization &mdash; built end-to-end with LangChain, LangGraph, ChromaDB, FastAPI, Docker, and Streamlit.</div>
       <div class="project-tech"><span>LangChain</span><span>LangGraph</span><span>ChromaDB</span><span>FastAPI</span><span>Docker</span><span>Streamlit</span></div>
-      <a href="https://github.com/aver81/GenAI" target="_blank" class="project-link">View on GitHub &rarr;</a>
+      <a href="https://github.com/aver81/GenAI" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
     </div>
     <div class="project-card reveal">
       <div class="project-num">03</div>
-      <div class="project-title">F1 Commentary AI</div>
+      <h3 class="project-title">F1 Commentary AI</h3>
       <div class="project-desc">Real-time F1 race commentary generator leveraging LLM APIs and live race data, built as a Bit Camp 2025 project with an end-to-end Python backend.</div>
       <div class="project-tech"><span>Python</span><span>LLM APIs</span><span>FastAPI</span></div>
-      <a href="https://github.com/atudorcarsin/f1-commentary" target="_blank" class="project-link">View on GitHub &rarr;</a>
+      <a href="https://github.com/atudorcarsin/f1-commentary" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
     </div>
     <div class="project-card reveal">
       <div class="project-num">04</div>
-      <div class="project-title">Causify AI Tutorials</div>
-      <div class="project-desc">Contributed to open-source AI engineering tutorial system with 74+ stars. Built Dockerized environments and notebook workflows for reproducible ML experimentation and onboarding.</div>
+      <h3 class="project-title">Causify AI Tutorials</h3>
+      <div class="project-desc">Contributed to open-source AI engineering tutorial system with 70+ stars. Built Dockerized environments and notebook workflows for reproducible ML experimentation and onboarding.</div>
       <div class="project-tech"><span>Docker</span><span>Jupyter</span><span>LangGraph</span><span>PydanticAI</span></div>
-      <a href="https://github.com/causify-ai/tutorials" target="_blank" class="project-link">View on GitHub &rarr;</a>
+      <a href="https://github.com/gpsaggese/tutorials" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
     </div>
   </div>
 </section>
@@ -969,7 +1084,7 @@
         <span>Aug 2024 &ndash; May 2026</span>
         <span>College Park, Maryland</span>
       </div>
-      <div class="edu-badge">GPA 4.0 / 4.0</div>
+      <div class="edu-badge">GPA 3.97 / 4.0</div>
     </div>
     <div class="edu-card reveal">
       <div class="edu-year-bg">2020</div>
@@ -991,17 +1106,19 @@
   <div class="contact-glow"></div>
   <div class="contact-eyebrow">Let's Connect</div>
   <h2 class="contact-title reveal">Open to<br/><span class="hl">new roles</span></h2>
-  <p class="contact-sub reveal">Data Engineer &amp; ML Engineer with a track record of delivering measurable impact.<br/>Based in College Park, MD &mdash; available now. Eligible for OPT and STEM OPT work authorization.</p>
+  <p class="contact-sub reveal">Data Scientist &amp; ML Engineer with a track record of delivering measurable impact.<br/>Based in College Park, MD &mdash; available now. Eligible for OPT and STEM OPT work authorization.</p>
   <div class="contact-links reveal">
     <a href="mailto:aver23@umd.edu" class="btn btn-primary">Email aver23@umd.edu</a>
+    <a href="/resume.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume</a>
     <a href="tel:+12404917552" class="btn btn-outline">Phone (240) 491-7552</a>
-    <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" class="btn btn-outline">in LinkedIn</a>
-    <a href="https://github.com/aver81" target="_blank" class="btn btn-outline">GitHub</a>
+    <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer" class="btn btn-outline">in LinkedIn</a>
+    <a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
   </div>
 </div>
+</main>
 
 <footer>
-  <p>Aayush Verma &middot; Data Engineer &amp; ML Engineer &middot; College Park, MD &middot; <span class="footer-accent">2026</span></p>
+  <p>Aayush Verma &middot; Data Scientist &amp; ML Engineer &middot; College Park, MD &middot; <span class="footer-accent">2026</span></p>
   <p style="color:var(--accent); font-size:10px; letter-spacing:0.15em;">BUILT WITH CARE</p>
 </footer>
 
@@ -1016,6 +1133,45 @@
     });
   }, { threshold: 0.08 });
   revealEls.forEach(el => observer.observe(el));
+</script>
+
+<script>
+  (function () {
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.getElementById('site-nav');
+    const nav = document.querySelector('nav');
+    if (!toggle || !menu || !nav) return;
+
+    function setOpen(open) {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open) {
+        const first = menu.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target)) setOpen(false);
+    });
+  })();
 </script>
 
 <!-- -- CHATBOT STYLES -- -->
@@ -1108,6 +1264,7 @@
     display: flex; flex-wrap: wrap; gap: 6px;
     padding: 0 14px 10px; flex-shrink: 0;
   }
+  #av-chat-chips[hidden] { display: none; }
   .av-chip {
     background: var(--surface3);
     border: 1px solid rgba(0,217,255,0.15);
@@ -1141,44 +1298,57 @@
   }
   #av-chat-send:hover { background: #33e5ff; }
   #av-chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 480px) {
+    #av-chat-window {
+      left: 12px;
+      right: 12px;
+      width: auto;
+      max-height: min(520px, 70vh);
+    }
+    #av-chat-fab { right: 16px; bottom: 16px; }
+  }
 </style>
 
 <!-- -- CHATBOT HTML -- -->
-<button id="av-chat-fab" title="Chat with Aayush">AI</button>
+<button id="av-chat-fab" type="button" title="Chat with Aayush" aria-label="Open chat with Aayush" aria-expanded="false" aria-controls="av-chat-window">AI</button>
 
-<div id="av-chat-window" class="av-hidden">
+<div id="av-chat-window" class="av-hidden" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="av-chat-header-name">
   <div id="av-chat-header">
-    <div class="av-avatar">AV</div>
+    <div class="av-avatar" aria-hidden="true">AV</div>
     <div>
       <div id="av-chat-header-name">Aayush</div>
       <div id="av-chat-header-sub">Ask me about my work</div>
     </div>
-    <button id="av-chat-close">x</button>
+    <button id="av-chat-close" type="button" aria-label="Close chat">&times;</button>
   </div>
-  <div id="av-chat-messages"></div>
+  <div id="av-chat-messages" aria-live="polite"></div>
   <div id="av-chat-chips">
-    <button class="av-chip">What's your biggest project?</button>
-    <button class="av-chip">What's your tech stack?</button>
-    <button class="av-chip">Tell me about your experience</button>
-    <button class="av-chip">Are you open to work?</button>
+    <button class="av-chip" type="button">What's your biggest project?</button>
+    <button class="av-chip" type="button">What's your tech stack?</button>
+    <button class="av-chip" type="button">Tell me about your experience</button>
+    <button class="av-chip" type="button">Are you open to work?</button>
   </div>
   <div id="av-chat-input-row">
-    <input id="av-chat-input" type="text" placeholder="Ask Aayush..." maxlength="200"/>
-    <button id="av-chat-send">Send</button>
+    <label for="av-chat-input" class="sr-only">Ask Aayush a question</label>
+    <input id="av-chat-input" type="text" placeholder="Ask Aayush..." maxlength="200" aria-label="Ask Aayush a question"/>
+    <button id="av-chat-send" type="button" aria-label="Send message">Send</button>
   </div>
 </div>
 
 <!-- -- CHATBOT JS -- -->
 <script>
 (function() {
-  const fab     = document.getElementById('av-chat-fab');
-  const win     = document.getElementById('av-chat-window');
-  const closeBtn= document.getElementById('av-chat-close');
-  const msgs    = document.getElementById('av-chat-messages');
-  const input   = document.getElementById('av-chat-input');
-  const sendBtn = document.getElementById('av-chat-send');
-  const chips   = document.querySelectorAll('.av-chip');
-  let history = [], busy = false;
+  const fab      = document.getElementById('av-chat-fab');
+  const win      = document.getElementById('av-chat-window');
+  const closeBtn = document.getElementById('av-chat-close');
+  const msgs     = document.getElementById('av-chat-messages');
+  const input    = document.getElementById('av-chat-input');
+  const sendBtn  = document.getElementById('av-chat-send');
+  const chips    = document.querySelectorAll('.av-chip');
+  const chipsRow = document.getElementById('av-chat-chips');
+  let history = [], busy = false, unavailable = false, greeted = false;
+
+  const UNAVAILABLE = "Chat isn't available on this site right now. Email me at aver23@umd.edu and I'll reply directly.";
 
   function addMsg(text, role) {
     const d = document.createElement('div');
@@ -1189,44 +1359,124 @@
     return d;
   }
 
-  function showWelcome() {
-    if (!msgs.children.length)
-      addMsg("Hey, I'm Aayush. Ask me anything about my experience, projects, tech stack, or even my love for F1 and anime.", 'bot');
+  function setWindowOpen(open) {
+    win.classList.toggle('av-hidden', !open);
+    win.setAttribute('aria-hidden', open ? 'false' : 'true');
+    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    fab.setAttribute('aria-label', open ? 'Close chat with Aayush' : 'Open chat with Aayush');
   }
 
-  fab.addEventListener('click', () => {
-    win.classList.toggle('av-hidden');
-    if (!win.classList.contains('av-hidden')) { showWelcome(); input.focus(); }
-  });
-  closeBtn.addEventListener('click', () => win.classList.add('av-hidden'));
+  function showWelcome() {
+    if (greeted) return;
+    greeted = true;
+    addMsg("Hey, I'm Aayush. Ask me anything about my experience, projects, tech stack, or even my love for F1 and anime.", 'bot');
+  }
 
-  chips.forEach(c => c.addEventListener('click', () => { if (!busy) sendMessage(c.textContent); }));
-  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !busy) sendMessage(input.value); });
-  sendBtn.addEventListener('click', () => { if (!busy) sendMessage(input.value); });
+  function markUnavailable() {
+    unavailable = true;
+    if (chipsRow) chipsRow.hidden = true;
+    input.disabled = true;
+    sendBtn.disabled = true;
+    input.placeholder = 'Chat unavailable';
+    if (!msgs.querySelector('[data-unavailable]')) {
+      const note = addMsg(UNAVAILABLE, 'bot');
+      note.setAttribute('data-unavailable', 'true');
+      greeted = true;
+    }
+  }
+
+  async function apiReachable() {
+    try {
+      const res = await fetch('/api/chat', { method: 'GET' });
+      return res.status !== 404;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  fab.addEventListener('click', async function () {
+    const opening = win.classList.contains('av-hidden');
+    setWindowOpen(opening);
+    if (!opening || unavailable) return;
+    const ok = await apiReachable();
+    if (!ok) {
+      markUnavailable();
+      return;
+    }
+    showWelcome();
+    input.focus();
+  });
+
+  closeBtn.addEventListener('click', function () { setWindowOpen(false); });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !win.classList.contains('av-hidden')) setWindowOpen(false);
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (!busy && !unavailable) sendMessage(c.textContent);
+    });
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !busy && !unavailable) sendMessage(input.value);
+  });
+  sendBtn.addEventListener('click', function () {
+    if (!busy && !unavailable) sendMessage(input.value);
+  });
+
+  function failGracefully(typing) {
+    if (typing && typing.parentNode) typing.remove();
+    if (history.length && history[history.length - 1].role === 'user') history.pop();
+    markUnavailable();
+  }
 
   async function sendMessage(text) {
-    text = text.trim(); if (!text) return;
-    input.value = ''; busy = true; sendBtn.disabled = true;
+    text = text.trim();
+    if (!text || unavailable) return;
+    input.value = '';
+    busy = true;
+    sendBtn.disabled = true;
     addMsg(text, 'user');
     history.push({ role: 'user', content: text });
     const typing = addMsg('Thinking...', 'bot');
-    typing.style.color = 'var(--muted)'; typing.style.fontStyle = 'italic';
+    typing.style.color = 'var(--muted)';
+    typing.style.fontStyle = 'italic';
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history })
       });
-      const data = await res.json();
+      if (res.status === 404) {
+        failGracefully(typing);
+        return;
+      }
+      let data;
+      try {
+        data = await res.json();
+      } catch (err) {
+        failGracefully(typing);
+        return;
+      }
       if (!res.ok) throw new Error(data.error || 'Chat request failed');
       const reply = data.reply ?? "Sorry, couldn't get a response. Try again!";
       typing.textContent = reply;
-      typing.style.color = ''; typing.style.fontStyle = '';
+      typing.style.color = '';
+      typing.style.fontStyle = '';
       history.push({ role: 'assistant', content: reply });
-    } catch(e) {
-      typing.textContent = "Hmm, something went wrong. Please try again!";
+    } catch (e) {
+      if (e instanceof TypeError) {
+        failGracefully(typing);
+      } else {
+        typing.textContent = "Hmm, something went wrong. Please try again!";
+        typing.style.color = '';
+        typing.style.fontStyle = '';
+        if (history.length && history[history.length - 1].role === 'user') history.pop();
+      }
     }
-    busy = false; sendBtn.disabled = false;
+    busy = false;
+    if (!unavailable) sendBtn.disabled = false;
     msgs.scrollTop = msgs.scrollHeight;
   }
 })();
