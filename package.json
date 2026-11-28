@@ -1,9 +1,8 @@
 {
-  "name": "aayush-portfolio-chatbot",
+  "name": "aayush-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio for Aayush Verma. Static site plus a Vercel serverless chatbot.",
-  "type": "module",
+  "description": "Static personal portfolio for Aayush Verma.",
   "scripts": {
     "preview": "python3 -m http.server 3000"
   }
