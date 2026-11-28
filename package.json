@@ -1,6 +1,9 @@
 {
-  "name": "aayush-portfolio-chatbot",
+  "name": "aayush-portfolio",
   "version": "1.0.0",
   "private": true,
-  "type": "module"
+  "description": "Static personal portfolio for Aayush Verma.",
+  "scripts": {
+    "preview": "python3 -m http.server 3000"
+  }
 }
