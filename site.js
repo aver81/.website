@@ -7,10 +7,9 @@
   var pageNum = document.getElementById("page-num");
   var pageName = document.getElementById("page-name");
   var sheets = Array.prototype.slice.call(document.querySelectorAll(".sheet"));
-  var swatches = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"));
-  var THEMES = ["slate", "harbor", "graphite", "ink"];
-
-  var titles = ["Entry", "Future Today", "Mu Sigma", "Prototype"];
+  var titles = sheets.map(function (sheet) {
+    return sheet.getAttribute("data-title") || sheet.id;
+  });
   var railList = document.getElementById("rail-list");
   var railProgress = document.getElementById("rail-progress");
   var railItems = [];
@@ -131,11 +130,29 @@
     var height = railList.clientHeight || 1;
     var pad = 10;
     var usable = Math.max(1, height - pad * 2);
+    var positions = [];
     for (var i = 0; i < railItems.length; i++) {
       var t = sectionStart(i) / span;
       if (t < 0) t = 0;
       if (t > 1) t = 1;
-      railItems[i].parentNode.style.top = pad + t * usable + "px";
+      positions.push(pad + t * usable);
+    }
+    var minGap = 26;
+    for (i = 1; i < positions.length; i++) {
+      if (positions[i] < positions[i - 1] + minGap) {
+        positions[i] = positions[i - 1] + minGap;
+      }
+    }
+    var last = positions[positions.length - 1];
+    var limit = pad + usable;
+    if (last > limit) {
+      var extra = last - limit;
+      for (i = 0; i < positions.length; i++) {
+        positions[i] -= extra * (i / (positions.length - 1));
+      }
+    }
+    for (i = 0; i < railItems.length; i++) {
+      railItems[i].parentNode.style.top = positions[i] + "px";
     }
     setProgress();
   }
@@ -369,31 +386,6 @@
   toggle.addEventListener("click", function () {
     setMode(!isFly(), true);
   });
-
-  function setTheme(name, persist) {
-    if (THEMES.indexOf(name) < 0) name = "slate";
-    root.setAttribute("data-theme", name);
-    swatches.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-set") === name ? "true" : "false");
-    });
-    if (persist) {
-      try {
-        sessionStorage.setItem("av-theme", name);
-      } catch (err) {}
-    }
-    requestAnimationFrame(function () {
-      measure();
-      if (isFly()) update();
-      layoutRail();
-    });
-  }
-
-  swatches.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setTheme(btn.getAttribute("data-theme-set"), true);
-    });
-  });
-  setTheme(root.getAttribute("data-theme") || "slate", false);
 
   window.addEventListener("scroll", onScroll, { passive: true });
 
