@@ -4,255 +4,361 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aayush Verma</title>
-<meta name="description" content="Aayush Verma. 50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
-<!-- TODO: replace https://TODO-VERCEL-URL/ with the live Vercel deployment (canonical and og:url). -->
-<link rel="canonical" href="https://TODO-VERCEL-URL/" />
+<meta name="description" content="Aayush Verma. Data Scientist &amp; ML Engineer, Tampa, FL. 50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
+<link rel="canonical" href="https://www.aayush-verma.com/" />
 <meta property="og:title" content="Aayush Verma" />
 <meta property="og:description" content="50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://TODO-VERCEL-URL/" />
+<meta property="og:url" content="https://www.aayush-verma.com/" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Aayush Verma" />
 <meta name="twitter:description" content="50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Crect x='0' y='26' width='32' height='6' fill='%23e23b16'/%3E%3Ctext x='16' y='18' text-anchor='middle' font-family='Inter,sans-serif' font-size='11' font-weight='700' fill='%23ffffff'%3EAV%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141210'/%3E%3Crect x='0' y='26' width='32' height='6' fill='%23c6a15b'/%3E%3Ctext x='16' y='18' text-anchor='middle' font-family='Inter,sans-serif' font-size='11' font-weight='700' fill='%23f3efe6'%3EAV%3C/text%3E%3C/svg%3E" />
+<script>
+(function () {
+  var fly = true;
+  try {
+    var saved = sessionStorage.getItem("av-layout");
+    if (saved === "straight") fly = false;
+    else if (saved === "fly") fly = true;
+    else fly = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (err) {
+    fly = true;
+  }
+  if (fly) document.documentElement.classList.add("fly");
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg: #f4f2ee;
-    --ink: #141414;
-    --muted: #5e5a55;
-    --line: #e3dfd8;
-    --card: #fffcf8;
-    --accent: #e23b16;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .page { width: min(1320px, calc(100% - 64px)); margin: 0 auto; }
-  nav {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 22px 0; font-size: 14px; position: relative;
-  }
-  .brand { letter-spacing: -0.03em; font-weight: 600; text-decoration: none; color: var(--ink); }
-  .navlinks { display: flex; gap: 18px; align-items: center; list-style: none; margin: 0; padding: 0; }
-  .navlinks a { text-decoration: none; color: var(--muted); }
-  .navlinks a:hover { color: var(--accent); }
-  .resume {
-    background: var(--ink); color: #fff !important; padding: 8px 14px; border-radius: 8px;
-  }
-  .resume:hover { background: var(--accent); color: #fff !important; }
-  .nav-toggle {
-    display: none; width: 42px; height: 36px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--card); align-items: center; justify-content: center; flex-direction: column; gap: 5px; cursor: pointer;
-  }
-  .nav-toggle span { display: block; width: 16px; height: 1.5px; background: var(--ink); transition: transform 0.2s, opacity 0.2s; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-  .hero { padding: 18px 0 8px; }
-  .name { font-family: "Inter Tight", Inter, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em; margin: 0 0 12px; }
-  h1 {
-    font-family: "Inter Tight", Inter, sans-serif; font-weight: 600;
-    font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.045em; margin: 0; max-width: 16em;
-  }
-  .stage { margin-top: 28px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: stretch; }
-  .photo {
-    border-radius: 18px; background: #ebe6de; border: 1px solid var(--line); min-height: 220px;
-    display: flex; align-items: flex-end; padding: 14px; color: var(--muted);
-    letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px;
-  }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--ink); color: white; border-radius: 18px; overflow: hidden; }
-  .kpi { padding: 22px 20px 18px; border-left: 1px solid rgba(255,255,255,0.12); }
-  .kpi:first-child { border-left: 0; }
-  .kpi b { display: block; font-family: "Inter Tight", Inter, sans-serif; font-size: 44px; letter-spacing: -0.05em; line-height: 1; }
-  .kpi span { display: block; margin-top: 8px; font-size: 13px; color: #ffd0c4; font-weight: 600; }
-  .kpi small { display: block; color: #bdb8b2; font-size: 12px; margin-top: 2px; }
-  h2 { font-family: "Inter Tight", Inter, sans-serif; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; margin: 42px 0 14px; }
-  .lead {
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; background: var(--card);
-    border: 1px solid var(--line); border-radius: 20px; padding: 28px;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .lead:hover, .tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,20,20,0.08); }
-  .eyebrow { margin: 0 0 8px; color: var(--accent); font-weight: 600; font-size: 13px; }
-  h3 { font-family: "Inter Tight", Inter, sans-serif; font-size: 36px; letter-spacing: -0.04em; margin: 0 0 12px; line-height: 1.05; }
-  .lead p, .tile p { margin: 0 0 8px; max-width: 58ch; }
-  .lead b, .tile b { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
-  .chart { background: #f7f4ef; border-radius: 14px; padding: 18px; margin: 0; }
-  svg { width: 100%; height: auto; display: block; }
-  figcaption { color: var(--muted); font-size: 12px; margin-top: 8px; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-  .tile h3 { font-size: 24px; }
-  .row { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-top: 8px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 8px 12px; }
-  .job { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px; }
-  .job:hover { background: #f6f1ea; }
-  .logo, .mark { width: 64px; height: 44px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; border: 1px solid var(--line); }
-  .mark { display: grid; place-items: center; font-family: "Inter Tight", Inter, sans-serif; font-weight: 700; }
-  .job strong { display: block; }
-  .job em { font-style: normal; color: var(--muted); font-size: 13px; }
-  .job time { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .edu img { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 50%; }
-  .edu { display: flex; gap: 12px; align-items: center; padding: 10px 8px; }
-  .edu p { margin: 0; }
-  .edu small { color: var(--muted); }
-  footer { display: flex; gap: 20px; flex-wrap: wrap; padding: 28px 0 48px; color: var(--muted); }
-  footer a:hover { color: var(--accent); }
-
-  @media (max-width: 900px) {
-    .page { width: calc(100% - 28px); }
-    .nav-toggle { display: inline-flex; }
-    .navlinks {
-      display: none; position: absolute; top: calc(100% - 8px); left: 0; right: 0; z-index: 20;
-      flex-direction: column; align-items: stretch; gap: 0; padding: 8px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    }
-    .navlinks.is-open { display: flex; }
-    .navlinks li { width: 100%; }
-    .navlinks a { display: block; padding: 12px 10px; }
-    .resume { display: block; width: 100%; text-align: center; }
-    .stage, .lead, .tiles, .row, .kpis { display: block; }
-    h1 { font-size: 34px; }
-    .photo { min-height: 140px; margin-bottom: 12px; }
-    .kpi { border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
-    .tile { margin-top: 12px; }
-    .job { grid-template-columns: 52px 1fr; }
-    .job time { grid-column: 2; }
-  }
-</style>
+<link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<div class="page">
-  <nav aria-label="Primary">
-    <a class="brand" href="#top">Aayush Verma</a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="navlinks" id="site-nav">
-      <li><a href="prototype/">Prototype</a></li>
+<a class="skip" href="#entry">Skip to content</a>
+<header class="chrome">
+  <div class="chrome-inner">
+    <a class="brand" href="./">Aayush Verma</a>
+    <p class="page-index" id="page-index"><span id="page-num">01</span> <span id="page-name">Entry</span></p>
+    <ul class="navlinks">
       <li><a href="mailto:aver23@umd.edu">Email</a></li>
-      <li><a class="resume" href="/resume.pdf">Resume</a></li>
+      <li><a class="resume" href="resume.pdf">Resume</a></li>
       <li><a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
     </ul>
-  </nav>
-  <main id="top">
-    <header class="hero">
-      <p class="name">Aayush Verma</p>
-      <h1>50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production.</h1>
-      <div class="stage">
-        <div class="photo" role="img" aria-label="Photograph placeholder">Photograph</div>
-        <section class="kpis" aria-label="Impact">
-          <div class="kpi"><b>50M+</b><span>Records</span><small>Mu Sigma</small></div>
-          <div class="kpi"><b>30K+</b><span>SKUs</span><small>Mu Sigma</small></div>
-          <div class="kpi"><b>$8M</b><span>EBIT impact</span><small>USD</small></div>
-          <div class="kpi"><b>75.3%</b><span>Search accuracy</span><small>65.9% → 75.3% · Future Today</small></div>
-        </section>
-      </div>
-    </header>
+    <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">
+      <span class="when-fly">Reduce motion</span>
+      <span class="when-straight">Restore fly-through</span>
+    </button>
+  </div>
+</header>
 
-    <h2>Case studies</h2>
-    <article class="lead">
-      <div>
-        <p class="eyebrow">Future Today · Sep 2026 – Present</p>
-        <h3>Search that had to clear 65.9%.</h3>
-        <p><b>Problem</b> Accuracy sat at 65.9%.</p>
-        <p><b>Built</b> A Python revamp: E5 and BGE-M3 embeddings, two-stage retrieval, and a BGE cross-encoder reranker.</p>
-        <p><b>Changed</b> Across 15,000+ real queries, accuracy moved from 65.9% to 75.3%.</p>
+<nav class="rail" id="rail" aria-label="Sections">
+  <div class="rail-track" aria-hidden="true">
+    <div class="rail-progress" id="rail-progress"></div>
+  </div>
+  <ol class="rail-list" id="rail-list"></ol>
+</nav>
+
+<div class="track" id="track">
+  <main class="stage" id="stage">
+    <article class="sheet" id="entry" data-title="Entry">
+      <div class="sheet-frame">
+        <div class="sheet-body hero-body">
+          <div>
+            <p class="name">Aayush Verma</p>
+            <p class="role"><b>Data Scientist &amp; ML Engineer</b> · Tampa, FL</p>
+            <h1>50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production.</h1>
+          </div>
+          <div>
+            <section class="kpis" aria-label="Impact">
+              <div class="kpi"><b>50M+</b><span>Records</span><small>Mu Sigma</small></div>
+              <div class="kpi"><b>30K+</b><span>SKUs</span><small>Mu Sigma</small></div>
+              <div class="kpi"><b>$8M</b><span>EBIT impact</span><small>USD</small></div>
+              <div class="kpi"><b>75.3%</b><span>Search accuracy</span><small>65.9% → 75.3%<br />15,000+ real queries · Future Today</small></div>
+            </section>
+            <ul class="links">
+              <li><a href="mailto:aver23@umd.edu">Email</a></li>
+              <li><a class="resume" href="resume.pdf">Resume</a></li>
+              <li><a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+            <p class="hint">Scroll</p>
+          </div>
+        </div>
       </div>
-      <figure class="chart">
-        <svg viewBox="0 0 360 180" role="img" aria-label="Bar chart of search accuracy, 65.9 and 75.3 percent">
-          <line x1="36" y1="20" x2="36" y2="150" stroke="#d9d3cb" />
-          <line x1="36" y1="150" x2="340" y2="150" stroke="#d9d3cb" />
-          <rect x="80" y="64" width="70" height="86" fill="#141414" />
-          <rect x="190" y="52" width="70" height="98" fill="#e23b16" />
-          <text x="90" y="168" font-family="Inter, sans-serif" font-size="13" fill="#141414">65.9%</text>
-          <text x="198" y="168" font-family="Inter, sans-serif" font-size="13" fill="#e23b16">75.3%</text>
-        </svg>
-        <figcaption>Search accuracy. Bars from zero. 15,000+ real queries.</figcaption>
-      </figure>
     </article>
-    <div class="tiles">
-      <article class="tile">
-        <p class="eyebrow">Mu Sigma</p>
-        <h3>The SKU counted twice.</h3>
-        <p><b>Problem</b> Duplicated SKU codes in a source table inflated recommended quantities.</p>
-        <p><b>Built</b> Traced it, withheld that day’s recommendations, fixed the selection logic, added checks.</p>
-        <p><b>Changed</b> Those recommendations did not go out.</p>
-      </article>
-      <article class="tile">
-        <p class="eyebrow">AgenticEDA</p>
-        <h3>Lower MAPE than ARIMA.</h3>
-        <p><b>Built</b> LangGraph agents, with LSTM and Transformer forecasting.</p>
-        <p><b>Changed</b> About 2% lower MAPE than ARIMA.</p>
-      </article>
-      <article class="tile">
-        <p class="eyebrow">Project</p>
-        <h3>A/B testing and causal inference.</h3>
-        <p>A project on whether a change caused the result. The work is the analysis.</p>
-      </article>
-    </div>
 
-    <h2>Experience</h2>
-    <div class="row">
-      <section class="panel">
-        <article class="job"><span class="mark">FT</span><div><strong>Future Today</strong><em>Software Engineer Intern</em></div><time>Sep 2026 – Present</time></article>
-        <article class="job"><img class="logo" alt="Causify" src="assets/logos/causify.png" /><div><strong>CausifyAI, UMD</strong><em>May 2025 – May 2026</em></div><time>2025–26</time></article>
-        <article class="job"><img class="logo" alt="PACCAR" src="assets/logos/paccar.png" /><div><strong>PACCAR</strong><em>Data Scientist Intern</em></div><time>May–Aug 2025</time></article>
-        <article class="job"><img class="logo" alt="Mu Sigma" src="assets/logos/mu-sigma.png" /><div><strong>Mu Sigma</strong><em>Data Scientist · 50M+ records · 30K+ SKUs</em></div><time>Oct 2021 – Jun 2024</time></article>
-        <article class="job"><img class="logo" alt="TCS" src="assets/logos/tcs.png" /><div><strong>TCS</strong><em>Data Analyst</em></div><time>Sep 2020 – Sep 2021</time></article>
-      </section>
-      <section class="panel">
-        <div class="edu"><img alt="University of Maryland" src="assets/logos/umd.png" /><p>MS, Data Science, University of Maryland<br><small>May 2026 · GPA 3.97</small></p></div>
-        <div class="edu"><img alt="Vellore Institute of Technology" src="assets/logos/vit.png" /><p>B.Tech, Electronics and Communications Engineering<br><small>Vellore Institute of Technology</small></p></div>
-        <p style="padding:8px 10px 4px; max-width:42ch;">I follow Formula 1 and I watch anime. The long arcs are the part I like.</p>
-      </section>
-    </div>
+    <article class="sheet" id="future-today" data-title="Future Today">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <header class="sheet-head">
+            <span class="mark" aria-hidden="true">FT</span>
+            <div>
+              <p class="eyebrow">Future Today</p>
+              <p class="meta">Software Engineer Intern · Sep 2026 – Present</p>
+            </div>
+          </header>
+          <h2>Search that had to clear 65.9%.</h2>
+          <div class="case-grid">
+            <div class="prose">
+              <p>Search accuracy sat at 65.9%. Movies and TV made up 38% of the catalog, and 65.9% was not good enough for production.</p>
+              <p>I independently lead a Python search-engine revamp.</p>
+              <p>Retrieval is two-stage. E5 and BGE-M3 embeddings pull a candidate set. A BGE cross-encoder reranker then orders those candidates.</p>
+              <p>Evaluation and error-analysis workflows run across 15,000+ real user queries. Accuracy moved from 65.9% to 75.3%.</p>
+            </div>
+            <figure class="chart">
+              <svg viewBox="0 0 420 248" role="img" aria-label="Bar chart of search accuracy, 65.9 percent and 75.3 percent. Bars start at zero.">
+                <line x1="48" y1="36" x2="392" y2="36" class="chart-rule" stroke-dasharray="3 4" />
+                <line x1="48" y1="176" x2="392" y2="176" class="chart-rule" />
+                <text x="8" y="40" class="chart-muted" font-family="Inter, sans-serif" font-size="12">100</text>
+                <text x="20" y="180" class="chart-muted" font-family="Inter, sans-serif" font-size="12">0</text>
+                <rect x="108" y="83.74" width="78" height="92.26" class="chart-bar" />
+                <rect x="234" y="70.58" width="78" height="105.42" class="chart-bar-accent" />
+                <text x="122" y="198" class="chart-ink" font-family="Inter, sans-serif" font-size="13">65.9%</text>
+                <text x="248" y="198" class="chart-accent" font-family="Inter, sans-serif" font-size="13">75.3%</text>
+              </svg>
+              <figcaption>Search accuracy. Bars from zero. 15,000+ real queries.</figcaption>
+            </figure>
+            <p class="prose full">I expanded search beyond movies and TV, integrating about 120,000 videos across kids, sports, reality TV, and talk-show verticals.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="mu-sigma" data-title="Mu Sigma">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <header class="sheet-head">
+            <img class="logo" src="assets/logos/mu-sigma.png" alt="Mu Sigma" width="48" height="48" />
+            <div>
+              <p class="eyebrow">Mu Sigma</p>
+              <p class="meta">Data Scientist · Oct 2021 – Jun 2024</p>
+              <p class="meta">Fortune 100 client · replenishment optimization and operations analytics</p>
+            </div>
+          </header>
+          <h2>Replenishment that contributed to $8M in EBIT.</h2>
+          <div class="stats" aria-label="Mu Sigma figures">
+            <div><b>$8M</b><span>EBIT impact, USD</span></div>
+            <div><b>30,000+</b><span>SKUs across 4 warehouses</span></div>
+            <div><b>50M+</b><span>Records in demand and pricing models</span></div>
+            <div><b>20% → 40%</b><span>Online fill rate over 18 months</span></div>
+          </div>
+          <div class="prose">
+            <p>I owned the end-to-end replenishment pipelines on Databricks, PySpark, and Airflow. Each day they produced stock-transfer (STO) recommendations across 30,000+ SKUs and 4 warehouses, combining ARIMA and Prophet forecasting. The work contributed to $8M in EBIT impact (USD).</p>
+            <p>Demand and pricing models spanned 50M+ records and 30,000+ SKUs.</p>
+            <p>Online fill rate improved from 20% to 40% over 18 months in Spain, Portugal, and France, by forecasting demand and optimizing allocation using demand, inventory, and supply signals.</p>
+            <p>A CatBoost product assortment model, deployed on AWS SageMaker, reduced split shipments by 5%. It was validated with a pre/post analysis before the broader rollout.</p>
+            <p>A Streamlit decision-support tool is used daily by planners to tune shipment parameters. It improved STO recommendation accuracy by 25%.</p>
+            <p>I refactored the Snowflake and BigQuery layers with dbt — reusable views and centralized KPI logic — and cut dashboard query runtime from 5 minutes to 1 minute while maintaining 10 production Tableau dashboards.</p>
+            <p>Jenkins CI/CD, model monitoring, and drift detection were part of the production setup.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="paccar" data-title="PACCAR">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <header class="sheet-head">
+            <img class="logo" src="assets/logos/paccar.png" alt="PACCAR" width="48" height="48" />
+            <div>
+              <p class="eyebrow">PACCAR</p>
+              <p class="meta">Data Scientist Intern · May – Aug 2025</p>
+              <p class="meta">Global Quality Advanced Analytics · Lewisville, Texas</p>
+            </div>
+          </header>
+          <h2>Warranty triage on 15M+ summaries.</h2>
+          <div class="stats" aria-label="PACCAR figures">
+            <div><b>15M+</b><span>Warranty summaries</span></div>
+            <div><b>0.80</b><span>Weighted F1, Random Forest</span></div>
+            <div><b>~1 hr/day</b><span>Manual claim review cut</span></div>
+          </div>
+          <div class="prose">
+            <p>I built and deployed an EC2-based NLP classification pipeline for automated warranty claim triage, processing 15M+ warranty summaries.</p>
+            <p>I extracted text features with NLTK/spaCy, TF-IDF, and embeddings, then benchmarked models in MLflow. Random Forest reached 0.80 weighted F1.</p>
+            <p>I used LDA topic modeling and SHAP to surface recurring failure and issue themes for warranty root-cause analysis.</p>
+            <p>The pipeline cut manual claim review by about 1 hour per day.</p>
+            <p>I also built and maintained Tableau and Looker dashboards on Snowflake sources for quality reviews.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="causifyai" data-title="CausifyAI">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <header class="sheet-head">
+            <img class="logo" src="assets/logos/causify.png" alt="CausifyAI" width="48" height="48" />
+            <div>
+              <p class="eyebrow">CausifyAI</p>
+              <p class="meta">Academic research · University of Maryland · May 2025 – May 2026</p>
+              <p class="meta"><a class="ext" href="https://github.com/gpsaggese/tutorials" target="_blank" rel="noopener noreferrer">Causify system tutorials</a> · 70+ stars</p>
+            </div>
+          </header>
+          <h2>AgenticEDA, evaluation, and causal methods.</h2>
+          <div class="blocks">
+            <div>
+              <h3>AgenticEDA</h3>
+              <p>LangGraph agents, with LSTM and Transformer forecasting. About 2% lower MAPE than ARIMA.</p>
+            </div>
+            <div>
+              <h3>A/B testing and causal inference</h3>
+              <p>Difference-in-differences, fixed effects, confidence intervals, and covariates.</p>
+            </div>
+            <div>
+              <h3>LLM evaluation</h3>
+              <p>Golden datasets, retrieval-quality checks, prompt and unit tests, hallucination checks, and regression tests so responses stay grounded in source context.</p>
+            </div>
+            <div>
+              <h3>Agentic tutorials</h3>
+              <p>Tutorial workflows with LangChain, LangGraph, BambooAI, PydanticAI, CrewAI, and LlamaIndex. Citation-backed responses, structured Pydantic outputs, Dockerized environments, and unit tests.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="experience" data-title="Experience">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <p class="eyebrow">Experience</p>
+          <h2>Roles, in order of recency.</h2>
+          <div class="jobs">
+            <article class="job">
+              <span class="mark" aria-hidden="true">FT</span>
+              <div>
+                <h3>Future Today</h3>
+                <p class="meta">Software Engineer Intern · Sep 2026 – Present</p>
+                <p>I independently lead the Python search revamp — E5 and BGE-M3 retrieval, then a BGE cross-encoder reranker. Evaluation and error analysis on 15,000+ real queries moved accuracy from 65.9% to 75.3%.</p>
+              </div>
+            </article>
+            <article class="job">
+              <img class="logo" src="assets/logos/causify.png" alt="" width="48" height="48" />
+              <div>
+                <h3>CausifyAI, University of Maryland</h3>
+                <p class="meta">Academic research · May 2025 – May 2026</p>
+                <p>I worked on AgenticEDA with LangGraph, LLM evaluation infrastructure, and A/B testing with causal-inference methods.</p>
+              </div>
+            </article>
+            <article class="job">
+              <img class="logo" src="assets/logos/paccar.png" alt="" width="48" height="48" />
+              <div>
+                <h3>PACCAR</h3>
+                <p class="meta">Data Scientist Intern · May – Aug 2025 · Lewisville, Texas</p>
+                <p>I built an NLP classification pipeline for warranty claim triage on 15M+ warranty summaries. Random Forest reached 0.80 weighted F1, and the work cut about 1 hour of manual review per day.</p>
+              </div>
+            </article>
+            <article class="job">
+              <img class="logo" src="assets/logos/mu-sigma.png" alt="" width="48" height="48" />
+              <div>
+                <h3>Mu Sigma</h3>
+                <p class="meta">Data Scientist · Oct 2021 – Jun 2024</p>
+                <p>I owned daily stock-transfer pipelines across 50M+ records and 30K+ SKUs. The replenishment work contributed to $8M in EBIT impact.</p>
+              </div>
+            </article>
+            <article class="job">
+              <img class="logo" src="assets/logos/tcs.png" alt="" width="48" height="48" />
+              <div>
+                <h3>Tata Consultancy Services</h3>
+                <p class="meta">Data Analyst · Sep 2020 – Sep 2021</p>
+                <p>I automated and migrated recurring reporting and data-validation workflows in Python and SQL, identifying discrepancies and improving consistency and reporting performance.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="skills" data-title="Skills">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <p class="eyebrow">Skills</p>
+          <h2>Tools I have used in the work above.</h2>
+          <div class="skill-grid">
+            <div>
+              <h3>Languages and data</h3>
+              <p>Python, SQL, PySpark, Pandas, NumPy</p>
+            </div>
+            <div>
+              <h3>Modeling</h3>
+              <p>PyTorch, TensorFlow, scikit-learn, CatBoost, Random Forest, SHAP, MLflow, ARIMA, Prophet</p>
+            </div>
+            <div>
+              <h3>NLP and search</h3>
+              <p>E5, BGE-M3, BGE cross-encoder, embeddings, TF-IDF, NLTK/spaCy, LDA</p>
+            </div>
+            <div>
+              <h3>LLMs and agents</h3>
+              <p>LangGraph, LangChain, LLM evaluation</p>
+            </div>
+            <div>
+              <h3>Platforms</h3>
+              <p>Databricks, Airflow, Snowflake, BigQuery, dbt, AWS SageMaker, EC2, S3, Jenkins CI/CD</p>
+            </div>
+            <div>
+              <h3>BI and tools</h3>
+              <p>Tableau, Looker, Power BI, Excel, Streamlit, Git</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="projects" data-title="Projects">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <p class="eyebrow">Selected GitHub projects</p>
+          <h2>A few public repos.</h2>
+          <div class="projects">
+            <a class="project" href="https://github.com/aver81/GenAI" target="_blank" rel="noopener noreferrer">
+              <strong>GenAI</strong>
+              <p>All experiments related to GenAI, Vector calculations and LLM models</p>
+            </a>
+            <a class="project" href="https://github.com/aver81/LSTM" target="_blank" rel="noopener noreferrer">
+              <strong>LSTM</strong>
+              <p>LSTM, RNN and other variant related projects</p>
+            </a>
+            <a class="project" href="https://github.com/aver81/Meta-Model-Loan-Classifier" target="_blank" rel="noopener noreferrer">
+              <strong>Meta-Model-Loan-Classifier</strong>
+              <p>This repository contains all codes and details related to the development of a meta-model for loan classification, which combines the use of two standalone ML models controlled by an independent decision making model to accurately predict loan defaulters.</p>
+            </a>
+            <a class="project" href="https://github.com/aver81/Docker" target="_blank" rel="noopener noreferrer">
+              <strong>Docker</strong>
+              <p>All experiments related to Docker Containers</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="about" data-title="About">
+      <div class="sheet-frame">
+        <div class="sheet-body">
+          <p class="eyebrow">About</p>
+          <h2>Education, and what I follow when I am not in a notebook.</h2>
+          <div class="edu">
+            <img src="assets/logos/umd.png" alt="" width="44" height="44" />
+            <p><b>MS, Data Science</b> · University of Maryland · May 2026<br /><small>GPA 3.97 / 4.0</small></p>
+          </div>
+          <div class="edu">
+            <img src="assets/logos/vit.png" alt="" width="44" height="44" />
+            <p><b>B.Tech, Electronics and Communication Engineering</b> · Vellore Institute of Technology</p>
+          </div>
+          <div class="prose about-copy">
+            <p>I follow Formula 1. A season is a long argument — setup, strategy, and whether the car still holds on the last stint. I watch for that more than the highlight.</p>
+            <p>I watch anime the same way. The long arcs are the part I like: a series that takes its time, then pays it back.</p>
+          </div>
+          <footer class="page-foot">
+            <a href="mailto:aver23@umd.edu">aver23@umd.edu</a>
+            <a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer">GitHub aver81</a>
+            <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer">LinkedIn aayushverma1</a>
+            <a href="resume.pdf">Resume</a>
+          </footer>
+        </div>
+      </div>
+    </article>
   </main>
-  <footer>
-    <a href="mailto:aver23@umd.edu">aver23@umd.edu</a>
-    <a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer">GitHub aver81</a>
-    <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer">LinkedIn aayushverma1</a>
-  </footer>
 </div>
-
-<script>
-(function () {
-  const toggle = document.querySelector('.nav-toggle');
-  const menu = document.getElementById('site-nav');
-  const nav = document.querySelector('nav');
-  if (!toggle || !menu || !nav) return;
-  function setOpen(open) {
-    menu.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  toggle.addEventListener('click', function () {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setOpen(open);
-    if (open) {
-      const first = menu.querySelector('a');
-      if (first) first.focus();
-    }
-  });
-  menu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () { setOpen(false); });
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  document.addEventListener('click', function (event) {
-    if (!nav.contains(event.target)) setOpen(false);
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
