@@ -11,6 +11,9 @@
   var THEMES = ["slate", "harbor", "graphite", "ink"];
 
   var titles = ["Entry", "Future Today", "Mu Sigma", "Prototype"];
+  var railList = document.getElementById("rail-list");
+  var railProgress = document.getElementById("rail-progress");
+  var railItems = [];
 
   // Scroll distances are in viewport heights. Reading travel is 1:1 with
   // the overflow, so the page plane stays still while the text moves.
@@ -104,6 +107,48 @@
     }, 0);
 
     if (isFly()) track.style.height = total + window.innerHeight + "px";
+    layoutRail();
+  }
+
+  function sectionStart(i) {
+    if (!isFly()) {
+      var top = sheets[i].getBoundingClientRect().top + window.scrollY - chrome.offsetHeight - 16;
+      return Math.max(0, top);
+    }
+    var dest = 0;
+    for (var k = 0; k < i; k++) dest += segments[k].hold + segments[k].fly;
+    return dest;
+  }
+
+  function scrollSpan() {
+    if (isFly()) return Math.max(1, total);
+    return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function layoutRail() {
+    if (!railItems.length) return;
+    var span = scrollSpan();
+    var height = railList.clientHeight || 1;
+    var pad = 10;
+    var usable = Math.max(1, height - pad * 2);
+    for (var i = 0; i < railItems.length; i++) {
+      var t = sectionStart(i) / span;
+      if (t < 0) t = 0;
+      if (t > 1) t = 1;
+      railItems[i].parentNode.style.top = pad + t * usable + "px";
+    }
+    setProgress();
+  }
+
+  function setProgress() {
+    if (!railProgress || !railItems.length) return;
+    var span = scrollSpan();
+    var y = window.scrollY;
+    if (y < 0) y = 0;
+    var p = y / span;
+    if (p < 0) p = 0;
+    if (p > 1) p = 1;
+    railProgress.style.height = (p * 100).toFixed(2) + "%";
   }
 
   function readY(seg, local) {
@@ -147,10 +192,26 @@
   }
 
   function setActive(i) {
-    if (active === i) return;
-    active = i;
-    pageNum.textContent = i < 9 ? "0" + (i + 1) : String(i + 1);
-    pageName.textContent = titles[i];
+    if (active !== i) {
+      active = i;
+      pageNum.textContent = i < 9 ? "0" + (i + 1) : String(i + 1);
+      pageName.textContent = titles[i];
+    }
+    for (var n = 0; n < railItems.length; n++) {
+      railItems[n].setAttribute("aria-current", n === i ? "true" : "false");
+    }
+  }
+
+  function goTo(i) {
+    if (i < 0) i = 0;
+    if (i > segments.length - 1) i = segments.length - 1;
+    window.scrollTo(0, sectionStart(i));
+    if (isFly()) update();
+    else setActive(i);
+    setProgress();
+    try {
+      history.replaceState(null, "", "#" + sheets[i].id);
+    } catch (err) {}
   }
 
   function settle(i, local) {
@@ -244,7 +305,11 @@
 
   function onScroll() {
     if (raf) return;
-    raf = requestAnimationFrame(update);
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      if (isFly()) update();
+      setProgress();
+    });
   }
 
   function clearSheets() {
@@ -287,7 +352,8 @@
       var seg = segments[keep];
       var top = seg.page.getBoundingClientRect().top + window.scrollY - chrome.offsetHeight - 16;
       window.scrollTo(0, Math.max(0, top));
-      active = keep;
+      setActive(keep);
+      layoutRail();
       return;
     }
 
@@ -297,6 +363,7 @@
     for (var i = 0; i < keep; i++) dest += segments[i].hold + segments[i].fly;
     window.scrollTo(0, dest);
     update();
+    layoutRail();
   }
 
   toggle.addEventListener("click", function () {
@@ -317,6 +384,7 @@
     requestAnimationFrame(function () {
       measure();
       if (isFly()) update();
+      layoutRail();
     });
   }
 
@@ -337,9 +405,11 @@
     lastW = w;
     lastH = h;
     measure();
-    if (!isFly()) return;
-    window.scrollTo(0, Math.max(0, Math.min(total - 1, fraction * total)));
-    update();
+    if (isFly()) {
+      window.scrollTo(0, Math.max(0, Math.min(total - 1, fraction * total)));
+      update();
+    }
+    layoutRail();
   });
 
   if (window.IntersectionObserver) {
@@ -353,7 +423,7 @@
         });
         if (!best) return;
         var idx = sheets.indexOf(best.target);
-        if (idx >= 0) active = idx;
+        if (idx >= 0) setActive(idx);
       },
       { threshold: [0.35, 0.55, 0.75] }
     );
@@ -377,10 +447,41 @@
     history.scrollRestoration = "manual";
   } catch (err) {}
 
+  if (railList) {
+    titles.forEach(function (title, i) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rail-item";
+      btn.setAttribute("aria-current", i === 0 ? "true" : "false");
+      var label = document.createElement("span");
+      label.className = "rail-label";
+      label.textContent = title;
+      var tick = document.createElement("span");
+      tick.className = "rail-tick";
+      tick.setAttribute("aria-hidden", "true");
+      btn.appendChild(label);
+      btn.appendChild(tick);
+      btn.addEventListener("click", function () {
+        goTo(i);
+      });
+      li.appendChild(btn);
+      railList.appendChild(li);
+      railItems.push(btn);
+    });
+  }
+
   syncToggle();
   measure();
   if (isFly()) update();
+  layoutRail();
   root.classList.add("is-ready");
+
+  var hash = location.hash.replace("#", "");
+  if (hash) {
+    var jump = sheets.findIndex(function (sheet) { return sheet.id === hash; });
+    if (jump >= 0) goTo(jump);
+  }
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
