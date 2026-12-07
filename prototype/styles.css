@@ -8,7 +8,7 @@
 .wrap{width:min(1112px,calc(100% - 64px))}
 .top{padding:18px 0;border-bottom:1px solid var(--line)}.top .brand{font-size:1.05rem;text-decoration:none}.navlinks{gap:6px 24px}.navlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.navlinks a[aria-current="page"]{color:var(--red);text-decoration-thickness:2px}
 .index-intro{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.75fr);gap:clamp(30px,6vw,90px);align-items:end;padding:clamp(44px,7vw,92px) 0 clamp(39px,6vw,74px)}
-.index-intro h1{font-size:clamp(44px,7.3vw,92px);line-height:.97;margin:10px 0 20px;max-width:12ch}
+.index-intro h1{font-size:calc(clamp(44px,7.3vw,92px) - 2pt);line-height:.97;margin:0 0 20px;max-width:12ch}
 .index-intro .intro{font-size:clamp(1.05rem,2vw,1.24rem);max-width:47ch}
 .identity{border-left:2px solid var(--red);padding:4px 0 4px 21px;margin-bottom:5px}
 .identity dl{margin:13px 0 0}.identity dt{font-weight:700;line-height:1.24}.identity dd{color:var(--muted);font-size:.94rem;margin:2px 0 13px}.identity dd:last-child{margin-bottom:0}
@@ -41,3 +41,5 @@
 .brand-mark{display:block;flex:0 0 auto;width:96px;height:48px;object-fit:contain;border:1px solid #dcd6cd;border-radius:6px;background:#fff}
 .education-brand{margin-top:12px}
 @media(max-width:380px){.brand-mark{width:84px;height:42px}}
+
+.prototype-home .top .brand{font-size:1.25rem}
