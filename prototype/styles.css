@@ -34,3 +34,10 @@
 .article .return-role{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:650;margin-bottom:8px}
 @media(max-width:750px){.wrap{width:calc(100% - 36px)}.index-intro{grid-template-columns:1fr;gap:24px}.identity{margin-bottom:0}.entry{grid-template-columns:1fr}.role-info small{display:inline;margin:0 0 0 6px}.aside-band{grid-template-columns:1fr;gap:13px}}
 @media(max-width:380px){.wrap{width:calc(100% - 28px)}.top{gap:2px 12px;padding:12px 0}.navlinks{gap:4px 15px}}
+
+/* Organization marks support the existing text labels. */
+.role-kicker,.education-brand{display:flex;align-items:center;gap:10px 12px}
+.role-kicker{margin-bottom:8px}
+.brand-mark{display:block;flex:0 0 auto;width:96px;height:48px;object-fit:contain;border:1px solid #dcd6cd;border-radius:6px;background:#fff}
+.education-brand{margin-top:12px}
+@media(max-width:380px){.brand-mark{width:84px;height:42px}}
