@@ -1,257 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aayush Verma</title>
-<meta name="description" content="Aayush Verma. 50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
-<!-- TODO: replace https://TODO-VERCEL-URL/ with the live Vercel deployment (canonical and og:url). -->
-<link rel="canonical" href="https://TODO-VERCEL-URL/" />
-<meta property="og:title" content="Aayush Verma" />
-<meta property="og:description" content="50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://TODO-VERCEL-URL/" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Aayush Verma" />
-<meta name="twitter:description" content="50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Crect x='0' y='26' width='32' height='6' fill='%23e23b16'/%3E%3Ctext x='16' y='18' text-anchor='middle' font-family='Inter,sans-serif' font-size='11' font-weight='700' fill='%23ffffff'%3EAV%3C/text%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg: #f4f2ee;
-    --ink: #141414;
-    --muted: #5e5a55;
-    --line: #e3dfd8;
-    --card: #fffcf8;
-    --accent: #e23b16;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .page { width: min(1320px, calc(100% - 64px)); margin: 0 auto; }
-  nav {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 22px 0; font-size: 14px; position: relative;
-  }
-  .brand { letter-spacing: -0.03em; font-weight: 600; text-decoration: none; color: var(--ink); }
-  .navlinks { display: flex; gap: 18px; align-items: center; list-style: none; margin: 0; padding: 0; }
-  .navlinks a { text-decoration: none; color: var(--muted); }
-  .navlinks a:hover { color: var(--accent); }
-  .resume {
-    background: var(--ink); color: #fff !important; padding: 8px 14px; border-radius: 8px;
-  }
-  .resume:hover { background: var(--accent); color: #fff !important; }
-  .nav-toggle {
-    display: none; width: 42px; height: 36px; border: 1px solid var(--line); border-radius: 8px;
-    background: var(--card); align-items: center; justify-content: center; flex-direction: column; gap: 5px; cursor: pointer;
-  }
-  .nav-toggle span { display: block; width: 16px; height: 1.5px; background: var(--ink); transition: transform 0.2s, opacity 0.2s; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-  .hero { padding: 18px 0 8px; }
-  .name { font-family: "Inter Tight", Inter, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.03em; margin: 0 0 12px; }
-  h1 {
-    font-family: "Inter Tight", Inter, sans-serif; font-weight: 600;
-    font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.045em; margin: 0; max-width: 16em;
-  }
-  .stage { margin-top: 28px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: stretch; }
-  .photo {
-    border-radius: 18px; background: #ebe6de; border: 1px solid var(--line); min-height: 220px;
-    display: flex; align-items: flex-end; padding: 14px; color: var(--muted);
-    letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px;
-  }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--ink); color: white; border-radius: 18px; overflow: hidden; }
-  .kpi { padding: 22px 20px 18px; border-left: 1px solid rgba(255,255,255,0.12); }
-  .kpi:first-child { border-left: 0; }
-  .kpi b { display: block; font-family: "Inter Tight", Inter, sans-serif; font-size: 44px; letter-spacing: -0.05em; line-height: 1; }
-  .kpi span { display: block; margin-top: 8px; font-size: 13px; color: #ffd0c4; font-weight: 600; }
-  .kpi small { display: block; color: #bdb8b2; font-size: 12px; margin-top: 2px; }
-  h2 { font-family: "Inter Tight", Inter, sans-serif; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; margin: 42px 0 14px; }
-  .lead {
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; background: var(--card);
-    border: 1px solid var(--line); border-radius: 20px; padding: 28px;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .lead:hover, .tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,20,20,0.08); }
-  .eyebrow { margin: 0 0 8px; color: var(--accent); font-weight: 600; font-size: 13px; }
-  h3 { font-family: "Inter Tight", Inter, sans-serif; font-size: 36px; letter-spacing: -0.04em; margin: 0 0 12px; line-height: 1.05; }
-  .lead p, .tile p { margin: 0 0 8px; max-width: 58ch; }
-  .lead b, .tile b { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
-  .chart { background: #f7f4ef; border-radius: 14px; padding: 18px; margin: 0; }
-  svg { width: 100%; height: auto; display: block; }
-  figcaption { color: var(--muted); font-size: 12px; margin-top: 8px; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-  .tile h3 { font-size: 24px; }
-  .row { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-top: 8px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 8px 12px; }
-  .job { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px; }
-  .job:hover { background: #f6f1ea; }
-  .logo, .mark { width: 64px; height: 44px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; border: 1px solid var(--line); }
-  .mark { display: grid; place-items: center; font-family: "Inter Tight", Inter, sans-serif; font-weight: 700; }
-  .job strong { display: block; }
-  .job em { font-style: normal; color: var(--muted); font-size: 13px; }
-  .job time { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .edu img { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 50%; }
-  .edu { display: flex; gap: 12px; align-items: center; padding: 10px 8px; }
-  .edu p { margin: 0; }
-  .edu small { color: var(--muted); }
-  footer { display: flex; gap: 20px; flex-wrap: wrap; padding: 28px 0 48px; color: var(--muted); }
-  footer a:hover { color: var(--accent); }
-
-  @media (max-width: 900px) {
-    .page { width: calc(100% - 28px); }
-    .nav-toggle { display: inline-flex; }
-    .navlinks {
-      display: none; position: absolute; top: calc(100% - 8px); left: 0; right: 0; z-index: 20;
-      flex-direction: column; align-items: stretch; gap: 0; padding: 8px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    }
-    .navlinks.is-open { display: flex; }
-    .navlinks li { width: 100%; }
-    .navlinks a { display: block; padding: 12px 10px; }
-    .resume { display: block; width: 100%; text-align: center; }
-    .stage, .lead, .tiles, .row, .kpis { display: block; }
-    h1 { font-size: 34px; }
-    .photo { min-height: 140px; margin-bottom: 12px; }
-    .kpi { border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
-    .tile { margin-top: 12px; }
-    .job { grid-template-columns: 52px 1fr; }
-    .job time { grid-column: 2; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aayush Verma | Data Scientist &amp; ML Engineer</title>
+<meta name="description" content="Professional portfolio of Aayush Verma. Search, forecasting, data engineering, and how teams use the work.">
+<link rel="canonical" href="https://www.aayush-verma.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aayush Verma | Data Scientist &amp; ML Engineer">
+<meta property="og:description" content="Professional portfolio of Aayush Verma. Search, forecasting, data engineering, and how teams use the work.">
+<meta property="og:url" content="https://www.aayush-verma.com/">
+<meta property="og:image" content="https://www.aayush-verma.com/social-preview.png">
+<meta property="og:image:alt" content="Aayush Verma, Data Scientist and ML Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aayush Verma | Data Scientist &amp; ML Engineer">
+<meta name="twitter:description" content="Professional portfolio of Aayush Verma. Search, forecasting, data engineering, and how teams use the work.">
+<meta name="twitter:image" content="https://www.aayush-verma.com/social-preview.png">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-<div class="page">
-  <nav aria-label="Primary">
-    <a class="brand" href="#top">Aayush Verma</a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="navlinks" id="site-nav">
-      <li><a href="mailto:aver23@umd.edu">Email</a></li>
-      <li><a class="resume" href="/resume.pdf">Resume</a></li>
-      <li><a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-    </ul>
-  </nav>
-  <main id="top">
-    <header class="hero">
-      <p class="name">Aayush Verma</p>
-      <h1>50 million records. 30,000 SKUs. $8M in EBIT impact. One rule: the model has to hold up in production.</h1>
-      <div class="stage">
-        <div class="photo" role="img" aria-label="Photograph placeholder">Photograph</div>
-        <section class="kpis" aria-label="Impact">
-          <div class="kpi"><b>50M+</b><span>Records</span><small>Mu Sigma</small></div>
-          <div class="kpi"><b>30K+</b><span>SKUs</span><small>Mu Sigma</small></div>
-          <div class="kpi"><b>$8M</b><span>EBIT impact</span><small>USD</small></div>
-          <div class="kpi"><b>75.3%</b><span>Search accuracy</span><small>65.9% → 75.3% · Future Today</small></div>
-        </section>
-      </div>
-    </header>
+<body class="prototype-home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top"><a class="brand" href="./">Aayush Verma</a><nav class="navlinks" aria-label="Primary"><a href="./experience/">Experience</a><a href="/resume.pdf">Résumé (PDF)</a><a href="https://github.com/aver81">GitHub</a><a href="mailto:aver23@umd.edu">Email</a><a href="https://www.linkedin.com/in/aayushverma1">LinkedIn</a></nav></header>
+<main id="main" tabindex="-1">
+<header class="index-intro">
+<div><h1>Data Scientist &amp; ML Engineer</h1>
+<p class="intro">I build systems that help people find things and make decisions: a film from a half-remembered plot, the right warehouse to replenish, or the warranty claims that need a closer look.</p>
+<div class="actions"><a class="button primary" href="./future-today/">Read the search case study <span aria-hidden="true">&nbsp;↗</span></a></div></div>
+<aside class="identity" aria-labelledby="through-line"><h2 class="label" id="through-line">What I bring to a team</h2><dl>
+<div><dt>Modeling</dt><dd>Search relevance, demand forecasting, and text classification.</dd></div>
+<div><dt>Engineering</dt><dd>Scheduled pipelines, data checks, and tools people can use without me.</dd></div>
+<div><dt>Working with people</dt><dd>Define what success means with the team, then explain the trade-offs.</dd></div></dl></aside>
+</header>
+<section class="band" aria-labelledby="work-title"><div class="band-title"><h2 id="work-title">Professional experience</h2></div>
+<div class="entries"><article class="entry" id="future-today" aria-labelledby="future-today-title">
+<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/future-today-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Streaming search</p></div><h3 id="future-today-title">Future Today</h3><p class="role-info">Software Engineer Intern<small>Tampa, FL · Sep 2026 to present</small></p></div>
+<div class="role-content"><p class="summary">I lead the redesign of streaming search for people who remember a plot or a scene but not the title. I built and evaluated a retrieval-and-reranking pipeline, expanded search beyond movies and TV, and built a Redis cache so repeat queries don’t need to rerun the whole pipeline.</p>
 
-    <h2>Case studies</h2>
-    <article class="lead">
-      <div>
-        <p class="eyebrow">Future Today · Sep 2026 – Present</p>
-        <h3>Search that had to clear 65.9%.</h3>
-        <p><b>Problem</b> Accuracy sat at 65.9%.</p>
-        <p><b>Built</b> A Python revamp: E5 and BGE-M3 embeddings, two-stage retrieval, and a BGE cross-encoder reranker.</p>
-        <p><b>Changed</b> Across 15,000+ real queries, accuracy moved from 65.9% to 75.3%.</p>
-      </div>
-      <figure class="chart">
-        <svg viewBox="0 0 360 180" role="img" aria-label="Bar chart of search accuracy, 65.9 and 75.3 percent">
-          <line x1="36" y1="20" x2="36" y2="150" stroke="#d9d3cb" />
-          <line x1="36" y1="150" x2="340" y2="150" stroke="#d9d3cb" />
-          <rect x="80" y="64" width="70" height="86" fill="#141414" />
-          <rect x="190" y="52" width="70" height="98" fill="#e23b16" />
-          <text x="90" y="168" font-family="Inter, sans-serif" font-size="13" fill="#141414">65.9%</text>
-          <text x="198" y="168" font-family="Inter, sans-serif" font-size="13" fill="#e23b16">75.3%</text>
-        </svg>
-        <figcaption>Search accuracy. Bars from zero. 15,000+ real queries.</figcaption>
-      </figure>
-    </article>
-    <div class="tiles">
-      <article class="tile">
-        <p class="eyebrow">Mu Sigma</p>
-        <h3>The SKU counted twice.</h3>
-        <p><b>Problem</b> Duplicated SKU codes in a source table inflated recommended quantities.</p>
-        <p><b>Built</b> Traced it, withheld that day’s recommendations, fixed the selection logic, added checks.</p>
-        <p><b>Changed</b> Those recommendations did not go out.</p>
-      </article>
-      <article class="tile">
-        <p class="eyebrow">AgenticEDA</p>
-        <h3>Lower MAPE than ARIMA.</h3>
-        <p><b>Built</b> LangGraph agents, with LSTM and Transformer forecasting.</p>
-        <p><b>Changed</b> About 2% lower MAPE than ARIMA.</p>
-      </article>
-      <article class="tile">
-        <p class="eyebrow">Project</p>
-        <h3>A/B testing and causal inference.</h3>
-        <p>A project on whether a change caused the result. The work is the analysis.</p>
-      </article>
-    </div>
+<a class="story-link" href="./experience/#future-today" aria-label="Read more about this work: Future Today">Read more about this work</a>
+</div></article>
+<article class="entry" id="causifyai" aria-labelledby="causifyai-title">
+<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/causify-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Agent workflows and causal inference</p></div><h3 id="causifyai-title">CausifyAI / University of Maryland-College Park</h3><p class="role-info">Applied AI Research<small>College Park, MD · May 2025 to May 2026</small></p></div>
+<div class="role-content"><p class="summary">I contributed to AgenticEDA, a multi-agent framework for exploratory data analysis, and built Python agent workflows with LangGraph, LangChain, BambooAI, PydanticAI, CrewAI, and LlamaIndex. I used Docker and unit tests to make the workflows reproducible, designed an LLM evaluation framework for retrieval quality, hallucinations, and regressions, and built a separate causal inference workflow using difference-in-differences, fixed effects, and pre-trend validation.</p>
 
-    <h2>Experience</h2>
-    <div class="row">
-      <section class="panel">
-        <article class="job"><span class="mark">FT</span><div><strong>Future Today</strong><em>Software Engineer Intern</em></div><time>Sep 2026 – Present</time></article>
-        <article class="job"><img class="logo" alt="Causify" src="assets/logos/causify.png" /><div><strong>CausifyAI, UMD</strong><em>May 2025 – May 2026</em></div><time>2025–26</time></article>
-        <article class="job"><img class="logo" alt="PACCAR" src="assets/logos/paccar.png" /><div><strong>PACCAR</strong><em>Data Scientist Intern</em></div><time>May–Aug 2025</time></article>
-        <article class="job"><img class="logo" alt="Mu Sigma" src="assets/logos/mu-sigma.png" /><div><strong>Mu Sigma</strong><em>Data Scientist · 50M+ records · 30K+ SKUs</em></div><time>Oct 2021 – Jun 2024</time></article>
-        <article class="job"><img class="logo" alt="TCS" src="assets/logos/tcs.png" /><div><strong>TCS</strong><em>Data Analyst</em></div><time>Sep 2020 – Sep 2021</time></article>
-      </section>
-      <section class="panel">
-        <div class="edu"><img alt="University of Maryland" src="assets/logos/umd.png" /><p>MS, Data Science, University of Maryland<br><small>May 2026 · GPA 3.97</small></p></div>
-        <div class="edu"><img alt="Vellore Institute of Technology" src="assets/logos/vit.png" /><p>B.Tech, Electronics and Communications Engineering<br><small>Vellore Institute of Technology</small></p></div>
-        <p style="padding:8px 10px 4px; max-width:42ch;">I follow Formula 1 and I watch anime. The long arcs are the part I like.</p>
-      </section>
-    </div>
-  </main>
-  <footer>
-    <a href="mailto:aver23@umd.edu">aver23@umd.edu</a>
-    <a href="https://github.com/aver81" target="_blank" rel="noopener noreferrer">GitHub aver81</a>
-    <a href="https://www.linkedin.com/in/aayushverma1" target="_blank" rel="noopener noreferrer">LinkedIn aayushverma1</a>
-  </footer>
+<a class="story-link" href="./experience/#causifyai" aria-label="Read more about this work: CausifyAI">Read more about this work</a>
+</div></article>
+<article class="entry" id="umd" aria-labelledby="umd-title">
+<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/umd-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Graduate teaching</p></div><h3 id="umd-title">University of Maryland-College Park</h3><p class="role-info">Graduate Teaching Assistant, Advanced Machine Learning<small>College Park, MD · Summer and Fall 2025</small></p></div>
+<div class="role-content"><p class="summary">I was a graduate teaching assistant for MSML610 (Advanced Machine Learning) in Summer 2025 and Fall 2025. It was a different side of machine learning from my project work: supporting students as they learned the material.</p>
+
+<a class="story-link" href="./experience/#umd" aria-label="Read more about this work: University of Maryland-College Park">Read more about this work</a>
+</div></article>
+<article class="entry" id="paccar" aria-labelledby="paccar-title">
+<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/paccar-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Warranty claim triage</p></div><h3 id="paccar-title">PACCAR</h3><p class="role-info">Data Scientist Intern, Global Quality Advanced Analytics<small>Lewisville, TX · Jun to Aug 2025</small></p></div>
+<div class="role-content"><p class="summary">I built an NLP pipeline to triage software versus hardware warranty claims using a corpus of 15M+ service records. I used Python, PySpark, NLTK, and spaCy to turn repair narratives into TF-IDF and embedding features, then benchmarked XGBoost, CatBoost, and Random Forest in MLflow. Random Forest reached <strong>0.80 weighted F1</strong>. I deployed daily triage on AWS EC2, saving the quality team <strong>about an hour of manual review per day</strong>, and used SHAP, topic modeling, and Snowflake-backed Tableau dashboards to investigate recurring issues and monitor performance.</p>
+
+<div class="related"><a class="story-link" href="./experience/#paccar" aria-label="Read more about this work: PACCAR">Read more about this work</a><a class="story-link" href="./paccar/">Case study: From warranty claims to daily triage <span aria-hidden="true">&nbsp;↗</span></a></div></div></article>
+<article class="entry feature-entry" id="mu-sigma" aria-labelledby="mu-sigma-title">
+<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--square" src="./logos/mu-sigma-sharp.webp" width="54" height="48" alt="" decoding="async"><p class="label">Forecasting, engineering, and decisions</p></div><h3 id="mu-sigma-title">Mu Sigma</h3><p class="role-info">Data Scientist, Replenishment &amp; Operations Analytics<small>India · Oct 2021 to Jun 2024</small></p></div>
+<div class="role-content"><p class="summary">I worked on a Fortune 100 retailer’s replenishment and operations across four regional warehouses, from forecasting demand and recommending stock transfers to giving planners tools to challenge those recommendations. I also partnered with product, engineering, and operations teams on KPI definitions, trade-offs, and recommendations for senior leadership.</p>
+<dl class="facets"><div><dt>Forecasting and allocation</dt><dd>I built daily stock-transfer pipelines and tested ARIMA, SARIMA, Prophet, and moving-average baselines. In Spain, Portugal, and France, the allocation work helped raise online fill rate from 20% to 40% over 18 months.</dd></div>
+<div><dt>Data engineering and reliability</dt><dd>I built PySpark and Airflow workflows, then refactored Snowflake models behind 10 Tableau dashboards. KPI query time fell from five minutes to one.</dd></div>
+<div><dt>Planner tools and communication</dt><dd>I built a Streamlit app so planners could adjust shipment parameters and compare recommendations. I used business reviews and stakeholder presentations to explain the trade-offs and recommend next steps.</dd></div></dl>
+<div class="related"><a class="story-link" href="./experience/#mu-sigma" aria-label="Read more about this work: Mu Sigma">Read more about this work</a><a class="story-link" href="./mu-sigma/">Case study: The SKU counted twice <span aria-hidden="true">&nbsp;↗</span></a></div></div></article>
+<article class="entry" id="tcs" aria-labelledby="tcs-title">
+<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/tcs-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Reporting and data validation</p></div><h3 id="tcs-title">Tata Consultancy Services</h3><p class="role-info">Data Analyst<small>India · Sep 2020 to Sep 2021</small></p></div>
+<div class="role-content"><p class="summary">I moved recurring stakeholder reports from manual steps into Python and SQL. I tuned the queries and automated data checks, reducing prep work and making the reports more consistent.</p>
+
+<a class="story-link" href="./experience/#tcs" aria-label="Read more about this work: Tata Consultancy Services">Read more about this work</a>
+</div></article></div></section>
+<div class="aside-band"><section class="note-card"><h2>Education</h2><p class="education-brand"><img class="brand-mark brand-mark--wide" src="./logos/umd-sharp.webp" width="132" height="48" alt="" decoding="async"><span><strong>University of Maryland-College Park</strong><br>MS in Data Science, 2026<br>GPA: 3.97/4.0</span></p></section>
+<section class="note-card"><h2>Outside work</h2><p>I follow Formula 1 and watch anime. The long arcs are the part I like.</p></section></div>
+</main>
+<footer class="bottom"><span class="preview">Aayush Verma</span></footer>
 </div>
-
-<script>
-(function () {
-  const toggle = document.querySelector('.nav-toggle');
-  const menu = document.getElementById('site-nav');
-  const nav = document.querySelector('nav');
-  if (!toggle || !menu || !nav) return;
-  function setOpen(open) {
-    menu.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  toggle.addEventListener('click', function () {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setOpen(open);
-    if (open) {
-      const first = menu.querySelector('a');
-      if (first) first.focus();
-    }
-  });
-  menu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () { setOpen(false); });
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  document.addEventListener('click', function (event) {
-    if (!nav.contains(event.target)) setOpen(false);
-  });
-})();
-</script>
 </body>
 </html>

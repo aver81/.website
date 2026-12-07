@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Today Search | Aayush Verma</title>
+<meta name="description" content="How Aayush Verma tested retrieval, query handling, and ranking for descriptive streaming searches.">
+<link rel="canonical" href="https://www.aayush-verma.com/future-today/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Future Today Search | Aayush Verma">
+<meta property="og:description" content="How Aayush Verma tested retrieval, query handling, and ranking for descriptive streaming searches.">
+<meta property="og:url" content="https://www.aayush-verma.com/future-today/">
+<meta property="og:image" content="https://www.aayush-verma.com/social-preview.png">
+<meta property="og:image:alt" content="Aayush Verma, Data Scientist and ML Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Future Today Search | Aayush Verma">
+<meta name="twitter:description" content="How Aayush Verma tested retrieval, query handling, and ranking for descriptive streaming searches.">
+<meta name="twitter:image" content="https://www.aayush-verma.com/social-preview.png">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">Aayush Verma</a><nav class="navlinks" aria-label="Primary"><a href="../experience/">Experience</a><a href="/resume.pdf">Résumé (PDF)</a><a href="https://github.com/aver81">GitHub</a><a href="mailto:aver23@umd.edu">Email</a><a href="https://www.linkedin.com/in/aayushverma1">LinkedIn</a></nav></header>
+<main class="article" id="main" tabindex="-1"><header><p class="label">01 / Future Today · Search</p><h1>Finding a film without knowing its title</h1><p class="intro">A streaming search redesign for people who remember a scene, a mood, or a plot, but not what the film is called.</p></header>
+<section><h2>Start with the search failure</h2><p>A genre classifier can tell you what kind of film someone wants. It can’t tell you which films best fit a detailed plot fragment. The redesign moved from predicting a category to retrieving and ranking actual catalog titles. Known-title and person searches stayed on a separate path.</p></section>
+<section><h2>Get retrieval right first</h2><p>I led the redesign and built the Python evaluation and retrieval workflows. I tested a pretrained multilingual model without a reranker first, so I could see which relevant titles it missed. A reranker can move a good candidate up the list, but it can’t recover a title that retrieval never returned.</p><p>The evaluation exposed a specific gap: Hindi written in Latin script was harder to retrieve than its meaning alone would suggest. That made query handling the next improvement to test before spending time on model fine-tuning.</p>
+<figure><ol class="steps" aria-label="Descriptive search pipeline"><li>Interpret the query and normalize it where useful.</li><li>Use BGE-M3 embeddings to retrieve likely titles.</li><li>Use a cross-encoder to rerank the shortlist.</li></ol><figcaption>Conceptual flow for descriptive queries; known-title and person lookups are separate.</figcaption></figure></section>
+<section><h2>What better search should look like</h2><p class="fine">Illustrative queries, not customer queries or measured before-and-after results.</p>
+<div class="example"><h3>“a courtroom drama where the witness changes their story”</h3><p>Instead of returning broad drama matches, favor titles whose descriptions capture both the courtroom setting and the unreliable testimony.</p></div>
+<div class="example"><h3>“doston ki road trip comedy”</h3><p>Recognize the mixed-language wording and look for comedies about friends on a road trip, rather than relying on English keywords alone.</p></div></section>
+<section><h2>Make the search useful beyond movies</h2><p>The retrieval pipeline wasn’t just for movies and TV. I integrated additional videos across kids, sports, reality TV, and talk shows, and built a Redis cache to reuse results for repeated queries.</p></section><section><h2>Measure coverage and ranking separately</h2><p>I checked whether relevant titles appeared anywhere in the candidate set, then separately how high they ranked. I reviewed those results by query language rather than letting a single average hide where retrieval struggled. These were offline checks, not a claim about what changed for live users.</p></section><section aria-labelledby="next-title"><h2 id="next-title">Keep reading</h2><div class="related"><a href="../experience/#future-today">See the full role in Experience</a><a href="../mu-sigma/">Next: Mu Sigma</a></div></section></main>
+<footer class="bottom"><a href="../">Portfolio home</a></footer>
+</div>
+</body>
+</html>
