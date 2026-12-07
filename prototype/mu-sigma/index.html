@@ -26,11 +26,11 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header class="top"><a class="brand" href="../">Aayush Verma</a><nav class="navlinks" aria-label="Primary"><a href="../#work">Selected work</a><a href="../#experience">Experience</a><a href="/resume.pdf">Résumé</a></nav></header>
+<header class="top"><a class="brand" href="../">Aayush Verma</a><nav class="navlinks" aria-label="Primary"><a href="../experience/">Experience</a><a href="/resume.pdf">Résumé (PDF)</a></nav></header>
 <main class="article" id="main" tabindex="-1"><header><p class="label">02 / Mu Sigma · Supply chain</p><h1>The SKU counted twice</h1><p class="intro">Sometimes the best decision a data scientist can make is not to ship a recommendation.</p></header>
-<section><h2>What went wrong</h2><p>Duplicate SKU identifiers in a source table inflated the quantities in a set of replenishment recommendations. The output looked plausible enough to pass a quick read, but the input was counting some inventory twice.</p></section>
+<section><h2>The broader role</h2><p>This was one incident in a wider replenishment role, which also covered forecasting, warehouse data pipelines, and work with planners.</p></section><section><h2>What went wrong</h2><p>Duplicate SKU identifiers in a source table inflated the quantities in a set of replenishment recommendations. The output looked plausible enough to pass a quick read, but the input was counting some inventory twice.</p></section>
 <section><h2>Why I held the release</h2><p>I traced the inflated quantities back to the duplicate identifiers and withheld that day’s recommendations instead of passing suspect numbers to the operations team. I corrected the selection logic and added checks for the same failure mode.</p></section>
-<section><h2>What changed</h2><p>The inflated recommendations didn’t go out. The lasting change was a data check in the workflow, so detecting the same issue no longer depended on someone spotting a suspicious quantity by hand.</p></section><section aria-labelledby="next-title"><h2 id="next-title">Keep reading</h2><div class="related"><a href="../#work">Back to selected work</a><a href="../paccar/">Next: PACCAR</a></div></section></main>
+<section><h2>What changed</h2><p>The inflated recommendations didn’t go out. The lasting change was a data check in the workflow, so detecting the same issue no longer depended on someone spotting a suspicious quantity by hand.</p></section><section aria-labelledby="next-title"><h2 id="next-title">Keep reading</h2><div class="related"><a href="../experience/#mu-sigma">See the full role in Experience</a><a href="../paccar/">Next: PACCAR</a></div></section></main>
 <footer class="bottom"><span class="preview">Portfolio prototype</span><a href="/">Live portfolio</a><a href="mailto:aver23@umd.edu">Email</a><a href="https://github.com/aver81">GitHub</a><a href="https://www.linkedin.com/in/aayushverma1">LinkedIn</a></footer>
 </div>
 </body>
