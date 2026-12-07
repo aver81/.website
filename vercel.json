@@ -3,6 +3,31 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/prototype/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/prototype/experience/",
+      "destination": "/experience/",
+      "permanent": true
+    },
+    {
+      "source": "/prototype/future-today/",
+      "destination": "/future-today/",
+      "permanent": true
+    },
+    {
+      "source": "/prototype/mu-sigma/",
+      "destination": "/mu-sigma/",
+      "permanent": true
+    },
+    {
+      "source": "/prototype/paccar/",
+      "destination": "/paccar/",
+      "permanent": true
+    },
+    {
       "source": "/prototype/:path*",
       "destination": "/:path*",
       "permanent": true
