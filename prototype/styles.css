@@ -38,8 +38,13 @@
 /* Organization marks support the existing text labels. */
 .role-kicker,.education-brand{display:flex;align-items:center;gap:10px 12px}
 .role-kicker{margin-bottom:8px}
-.brand-mark{display:block;flex:0 0 auto;width:96px;height:48px;object-fit:contain;border:1px solid #dcd6cd;border-radius:6px;background:#fff}
+.brand-mark{display:block;flex:0 0 auto;height:48px;object-fit:contain;border:1px solid #dcd6cd;border-radius:6px;background:#fff}
 .education-brand{margin-top:12px}
-@media(max-width:380px){.brand-mark{width:84px;height:42px}}
+.role-kicker{flex-wrap:wrap;row-gap:6px}
+.brand-mark--wide{width:132px}
+.brand-mark--square{width:54px}
+@media(max-width:380px){.brand-mark--wide{width:116px;height:42px}.brand-mark--square{width:47px;height:42px}}
 
 .prototype-home .top .brand{font-size:1.25rem}
+
+.education-brand span{min-width:0;overflow-wrap:anywhere}
