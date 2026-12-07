@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SKU Counted Twice | Aayush Verma</title>
+<meta name="description" content="How Aayush Verma caught duplicate inventory identifiers before a replenishment recommendation went out.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.aayush-verma.com/prototype/mu-sigma/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The SKU Counted Twice | Aayush Verma">
+<meta property="og:description" content="How Aayush Verma caught duplicate inventory identifiers before a replenishment recommendation went out.">
+<meta property="og:url" content="https://www.aayush-verma.com/prototype/mu-sigma/">
+<meta property="og:image" content="https://www.aayush-verma.com/prototype/social-preview.png">
+<meta property="og:image:alt" content="Aayush Verma, Data Scientist and ML Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The SKU Counted Twice | Aayush Verma">
+<meta name="twitter:description" content="How Aayush Verma caught duplicate inventory identifiers before a replenishment recommendation went out.">
+<meta name="twitter:image" content="https://www.aayush-verma.com/prototype/social-preview.png">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top"><a class="brand" href="../">Aayush Verma</a><nav class="navlinks" aria-label="Primary"><a href="../#work">Selected work</a><a href="../#experience">Experience</a><a href="/resume.pdf">Résumé</a></nav></header>
+<main class="article" id="main" tabindex="-1"><header><p class="label">02 / Mu Sigma · Supply chain</p><h1>The SKU counted twice</h1><p class="intro">Sometimes the best decision a data scientist can make is not to ship a recommendation.</p></header>
+<section><h2>What went wrong</h2><p>Duplicate SKU identifiers in a source table inflated the quantities in a set of replenishment recommendations. The output looked plausible enough to pass a quick read, but the input was counting some inventory twice.</p></section>
+<section><h2>Why I held the release</h2><p>I traced the inflated quantities back to the duplicate identifiers and withheld that day’s recommendations instead of passing suspect numbers to the operations team. I corrected the selection logic and added checks for the same failure mode.</p></section>
+<section><h2>What changed</h2><p>The inflated recommendations didn’t go out. The lasting change was a data check in the workflow, so detecting the same issue no longer depended on someone spotting a suspicious quantity by hand.</p></section><section aria-labelledby="next-title"><h2 id="next-title">Keep reading</h2><div class="related"><a href="../#work">Back to selected work</a><a href="../paccar/">Next: PACCAR</a></div></section></main>
+<footer class="bottom"><span class="preview">Portfolio prototype</span><a href="/">Live portfolio</a><a href="mailto:aver23@umd.edu">Email</a><a href="https://github.com/aver81">GitHub</a><a href="https://www.linkedin.com/in/aayushverma1">LinkedIn</a></footer>
+</div>
+</body>
+</html>
