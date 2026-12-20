@@ -201,7 +201,7 @@ details[open] summary{padding-bottom:20px}
 </header>
 <dl class="frame impact" aria-label="Career and education highlights">
  <div><dt>EBIT savings supported</dt><dd>$8M</dd></div>
- <div><dt>Records processed daily</dt><dd>30M+</dd></div>
+ <div><dt>Records processed daily</dt><dd>50M+</dd></div>
  <div><dt>Warranty records analyzed</dt><dd>15M+</dd></div>
  <div><dt>Master’s GPA</dt><dd>3.97<small>/4.0</small></dd></div>
 </dl>
@@ -264,7 +264,7 @@ details[open] summary{padding-bottom:20px}
   <div><h4>Turning forecasts into stock transfers</h4><p>Each day, planners needed to know what to move between warehouses and how much to send. I forecast demand 7 to 14 days ahead, comparing ARIMA, SARIMA, and Prophet with moving averages. I combined those forecasts with on-hand stock, inbound shipments, goods already in transit, and warehouse capacity to recommend transfers across more than 30,000 products.</p></div>
 <div><h4>Giving planners control</h4><p>I built a Streamlit app that let planners change shipment parameters and inspect the resulting recommendations before acting on them. They used it daily, and stock-transfer recommendation accuracy improved by <strong>25%</strong>.</p></div>
 <div><h4>Keeping orders together</h4><p>A product can be in stock and still force a second shipment if the rest of the basket sits elsewhere. I trained a CatBoost model on AWS SageMaker using sales velocity, products frequently bought together, volume, and inventory. I compared the affected product groups with baseline trends before and after the assortment change. Split shipments fell by <strong>5%</strong>.</p></div>
-<div><h4>Keeping five daily pipelines running</h4><p>I built five parameterized Airflow pipelines processing about <strong>30 million rows a day</strong> with Python, SQL, PySpark, Databricks, and Snowflake. I added data checks, forecast validation, Jenkins tests, and alerts for failed runs. I monitored changes in model inputs and predictions and worked with engineers to resolve failures across development, QA, and production.</p></div>
+<div><h4>Keeping five daily pipelines running</h4><p>I built five parameterized Airflow pipelines processing <strong>more than 50 million rows a day</strong> with Python, SQL, PySpark, Databricks, and Snowflake. I added data checks, forecast validation, Jenkins tests, and alerts for failed runs. I monitored changes in model inputs and predictions and worked with engineers to resolve failures across development, QA, and production.</p></div>
 <div><h4>Making the results usable across teams</h4><p>I centralized KPI definitions in dbt and optimized Snowflake views and joins. Query time fell from <strong>five minutes to one</strong> across ten Tableau dashboards. I also coached two to three teammates through code reviews and technical walkthroughs.</p></div>
 <div><h4>Owning client communication and business reviews</h4><p>I owned client communication for our replenishment and assortment work. I worked with the retailer’s product and operations teams to agree on how we’d measure success, led recurring business reviews, and presented our recommendations to senior directors and VPs. When the online fill rate or split shipments changed, I walked the client through what the data showed, the trade-offs behind our recommendations, and what I’d suggest testing next.</p></div></div>
 </details>
