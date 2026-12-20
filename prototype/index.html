@@ -24,7 +24,7 @@ svg{display:block;flex:none}
 .mast{position:relative;isolation:isolate;overflow:hidden}
 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .mast:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#fcfaf4 5%,rgba(252,250,244,.99) 31%,rgba(252,250,244,.93) 41%,rgba(252,250,244,.52) 53%,transparent 66%)}
-nav,.icons,.navend,.menu,.button,.actions,.location,.head,footer .frame,.footlinks,summary,.school,.expand{display:flex;align-items:center}
+nav,.icons,.navend,.menu,.button,.location,.head,footer .frame,.footlinks,summary,.school,.expand{display:flex;align-items:center}
 nav{height:86px;font-size:15px;font-weight:600;gap:clamp(30px,5vw,90px);border-bottom:1px solid #16344a26}
 .brand{width:54px}
 .brand svg{width:100%}
@@ -43,8 +43,8 @@ nav{height:86px;font-size:15px;font-weight:600;gap:clamp(30px,5vw,90px);border-b
 .location:before{content:'';height:8px;width:8px;border-radius:50%;background:#288262;box-shadow:0 0 0 4px #298b661c;margin-left:4px}
 h1{margin:18px 0 11px -0.045em;font-size:clamp(68px,7.4vw,108px);letter-spacing:-.063em;font-weight:500}
 .role{font-size:clamp(24px,2.1vw,34px);line-height:1.35;letter-spacing:-.045em;font-weight:500}
-.bio{margin:21px 0 30px;max-width:min(43vw,490px);color:#334f61;font-size:clamp(17px,1.32vw,20px);letter-spacing:-.012em}
-.actions{gap:26px}.email{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.bio{margin:21px 0 0;max-width:min(43vw,490px);color:#334f61;font-size:clamp(17px,1.32vw,20px);letter-spacing:-.012em}
+
 main{padding:clamp(56px,5vw,90px) 0 86px}
 h2{font-size:clamp(40px,4vw,62px)}
 .head{justify-content:space-between;margin-bottom:34px}
@@ -87,8 +87,8 @@ canvas{inset:auto 0 0;height:clamp(260px,68vw,360px)}
 .intro{padding:46px 0 clamp(225px,59vw,320px)}
 h1{font-size:clamp(44px,12.1vw,78px);margin-top:17px}
 .role{font-size:clamp(21px,5.25vw,28px)}
-.bio{max-width:490px;font-size:16px;margin:18px 0 24px}
-.actions{gap:19px}.button:not(.resume){padding:12px 17px;gap:10px}.email,.actions .button{font-size:14px}
+.bio{max-width:490px;font-size:16px;margin:18px 0 0}
+
 main{padding:42px 0 50px}.head{margin-bottom:22px}h2{font-size:36px}.expand{font-size:13px;gap:5px}
 summary{padding:25px 0;grid-template-columns:1fr 36px;gap:7px}
 .time{font-size:13px;grid-column:1/-1}.time span{display:inline;font-size:inherit}.time span:before{content:' · '}
@@ -97,7 +97,7 @@ summary{padding:25px 0;grid-template-columns:1fr 36px;gap:7px}
 .school{display:block;padding-block:23px}.school .time{width:100%;margin-bottom:8px}
 footer .frame{padding:38px 0}.address{font-size:clamp(19px,5.5vw,30px)}
 }
-@media(max-width:375px){.icons{gap:10px}.navend{gap:12px}.expand{font-size:12px}h2{font-size:31px}.actions{gap:12px}.actions .button:not(.resume){padding-inline:13px}.location{font-size:13px}}
+@media(max-width:375px){.icons{gap:10px}.navend{gap:12px}.expand{font-size:12px}h2{font-size:31px}.location{font-size:13px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 h1{word-spacing:.055em}
 #experience,#education{scroll-margin-top:32px}
@@ -109,9 +109,6 @@ h1{word-spacing:.055em}
  .more{margin-top:-5px}
 }
 @media(max-width:360px){
- .actions .button:not(.resume){padding-inline:10px;gap:6px}
- .email{gap:4px}
- .actions{flex-wrap:wrap}
 }
 #experience .head{margin-bottom:22px}
 .perspective{max-width:80ch;color:#334f61;font-size:clamp(17px,1.4vw,20px);line-height:1.65;letter-spacing:-.014em}
@@ -167,7 +164,6 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
 <h1>Aayush Verma</h1>
 <p class="role">Data Scientist &amp; ML Engineer</p>
 <p class="bio">I’ve built models to forecast retail demand and sort warranty claims. Now I’m helping viewers find movies in English, Hindi, and Spanish at Future Today.</p>
-<div class="actions"><a class="email" href="mailto:aayush.vermajobs@gmail.com">Get in touch <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </div></div>
 </header>
 <main class="frame">
