@@ -155,11 +155,16 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
  .umd-logo{width:156px;margin-bottom:6px}
  .company-note{margin-bottom:11px}
 }
-.research-meta{display:contents}
-@media(min-width:1001px){
- #causify[open] summary{position:relative}
- #causify[open] .research-meta{display:flex;flex-direction:column-reverse;gap:8px;position:absolute;top:34px;left:0;width:30%}
- #causify[open] .outcome{grid-row:1}
+.role-meta{display:contents}
+details[open] summary{padding-bottom:35px}
+@media(min-width:760px){
+ details[open] summary{position:relative}
+ details[open] .role-meta{display:flex;flex-direction:column-reverse;gap:8px;position:absolute;top:34px;left:0;width:30%}
+ details[open] .outcome{grid-row:1}
+}
+@media(min-width:760px) and (max-width:1000px){
+ details[open] .role-meta{width:31%}
+ .more{margin-left:35%;padding-left:0;border:0}
 }
 </style>
 </head>
@@ -191,24 +196,27 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
 <div class="directory" role="navigation" aria-label="Jump to a role"><a href="#future-today">Future Today Inc.</a><a href="#paccar">PACCAR</a><a href="#mu-sigma">Mu Sigma</a><a href="#tcs">TCS</a></div>
 <div id="jobs">
 <details id="future-today" open>
- <summary><div class="time">Sep 2026 – Present<span>Tampa, FL</span></div>
+ <summary><div class="role-meta"><div class="time">Sep 2026 – Present<span>Tampa, FL</span></div>
  <div class="job"><h3>Future Today Inc.</h3><span>Software Engineer Intern</span></div>
+ </div>
  <p class="outcome">At Future Today, I work on how a streaming service interprets searches in English, Hindi, and Spanish. I improved genre classification accuracy from <strong>65.9% to 75.3%</strong> on an evaluation set of more than 5,600 queries.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
  <div class="more"><div><h4>Understanding what a viewer means</h4><p>A search like “something funny about a family at work” could fit several parts of a catalog. I built a Python pipeline that detects language cues, represents a query using MiniLM or E5 embeddings, and ranks likely matches across 280 genre categories. I used logistic regression and rules that keep the predictions consistent with the catalog’s genre hierarchy.</p></div>
 <div><h4>Finding the source of an error</h4><p>I built repeatable training and evaluation runs with synthetic queries. I used Looker to review where predictions went wrong and worked with content and engineering teams to check genre mappings. Some errors called for a change to the classification rules. Others raised a more basic question about which genres the catalog should accept for a particular search.</p></div>
 <div><h4>From genres to individual titles</h4><p>For descriptive searches, I tested BGE-M3 retrieval followed by a cross-encoder that reorders the candidates. I used Recall@K to check whether relevant titles made the shortlist and mean reciprocal rank to see how soon a good match appeared. That distinction mattered for Hindi written in Latin characters, where a missing candidate could never benefit from reranking.</p></div></div>
 </details>
 <details id="paccar" open>
- <summary><div class="time">Jun – Aug 2025<span>Lewisville, TX</span></div>
+ <summary><div class="role-meta"><div class="time">Jun – Aug 2025<span>Lewisville, TX</span></div>
  <div class="job"><h3>PACCAR</h3><span>Data Scientist Intern</span></div>
+ </div>
  <p class="outcome">I built and deployed a classifier for PACCAR’s Global Quality Advanced Analytics team. It sorted warranty claims into software and hardware review queues, saving reviewers <strong>about an hour each day</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
  <div class="more"><div><h4>Reading repair notes at scale</h4><p>Technicians often describe a repair in shorthand. A note about a software update can mention the same component as a note about replacing it. Working with more than 15 million service records, I combined the text of each repair with structured information about parts and costs. I used Python, PySpark, NLTK, and spaCy to prepare the text and derived TF-IDF and embedding features.</p></div>
 <div><h4>Choosing a classifier for the daily queue</h4><p>I compared logistic regression, decision trees, XGBoost, CatBoost, and random forests in MLflow. I logged parameters, metrics, and model artifacts so I could revisit each run. With an uneven mix of claim types, I checked precision and recall for each class. The random forest achieved a <strong>weighted F1 score of 0.80</strong>.</p></div>
 <div><h4>Helping analysts investigate recurring issues</h4><p>I deployed the batch workflow on AWS EC2 and built Tableau dashboards backed by Snowflake. I used SHAP to explain which features influenced a particular classification and LDA topic modeling to find themes across many claims. That gave the team a way to investigate both individual routing decisions and recurring quality issues.</p></div></div>
 </details>
 <details id="mu-sigma" open>
- <summary><div class="time">Oct 2021 – Jun 2024<span>India</span></div>
+ <summary><div class="role-meta"><div class="time">Oct 2021 – Jun 2024<span>India</span></div>
  <div class="job"><h3>Mu Sigma</h3><span>Data Scientist</span></div>
+ </div>
  <p class="outcome">I worked with a Fortune 100 retailer on how to distribute inventory across four warehouses. Over 18 months, the online order fill rate in Spain, Portugal, and France rose <strong>from 20% to 40%</strong>. The broader replenishment program contributed to <strong>$8 million in EBIT savings</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
  <div class="more"><div><h4>Turning forecasts into stock transfers</h4><p>Each day, planners needed to know what to move between warehouses and how much to send. I forecast demand 7 to 14 days ahead, comparing ARIMA, SARIMA, and Prophet with moving averages. I combined those forecasts with on-hand stock, inbound shipments, goods already in transit, and warehouse capacity to recommend transfers across more than 30,000 products.</p></div>
 <div><h4>Giving planners control</h4><p>I built a Streamlit app that let planners change shipment parameters and inspect the resulting recommendations before acting on them. They used it daily, and stock-transfer recommendation accuracy improved by <strong>25%</strong>.</p></div>
@@ -217,8 +225,9 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
 <div><h4>Making the results usable across teams</h4><p>I centralized KPI definitions in dbt and optimized Snowflake views and joins. Query time fell from <strong>five minutes to one</strong> across ten Tableau dashboards. I presented trade-offs to product leaders and operations executives, and coached two to three teammates through code reviews and technical walkthroughs.</p></div></div>
 </details>
 <details id="tcs" open>
- <summary><div class="time">Sep 2020 – Sep 2021<span>India</span></div>
+ <summary><div class="role-meta"><div class="time">Sep 2020 – Sep 2021<span>India</span></div>
  <div class="job"><h3>Tata Consultancy Services</h3><span>Data Analyst</span></div>
+ </div>
  <p class="outcome">I started in analytics at Tata Consultancy Services, where I moved recurring stakeholder reports from manual preparation into Python and SQL.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
  <div class="more"><div><h4>Making recurring reports easier to run</h4><p>I tuned the queries behind the reports and automated checks for inconsistent data. That reduced the preparation work for analysts and gave the people using the reports more consistent results.</p></div></div>
 </details>
@@ -227,7 +236,7 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
 <section id="research" aria-labelledby="research-title">
 <div class="head"><h2 id="research-title">Applied AI Research</h2></div>
 <details id="causify" open>
- <summary><div class="research-meta"><div class="time">May 2025 – May 2026<span>College Park, MD</span></div>
+ <summary><div class="role-meta"><div class="time">May 2025 – May 2026<span>College Park, MD</span></div>
  <div class="job"><h3>CausifyAI</h3>
  <p class="company-note">A startup that uses causal AI to help businesses compare the likely effects of different decisions.</p>
  <span>Applied AI Researcher</span></div>
