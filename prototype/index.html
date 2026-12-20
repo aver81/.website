@@ -113,6 +113,39 @@ h1{word-spacing:.055em}
  .email{gap:4px}
  .actions{flex-wrap:wrap}
 }
+#experience .head{margin-bottom:22px}
+.perspective{max-width:80ch;color:#334f61;font-size:clamp(17px,1.4vw,20px);line-height:1.65;letter-spacing:-.014em}
+.directory{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;font-weight:600;color:var(--blue);margin:21px 0 28px}
+.directory a{padding:5px 0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#aec3ce}
+.directory a:hover{text-decoration-color:currentColor}
+details{scroll-margin-top:24px}
+.more{margin:0 7% 46px 22%;max-width:74ch;padding:0 0 0 25px;border-color:#d1dadd;line-height:1.72}
+.more>div+div{margin-top:23px}
+h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:0 0 5px}
+.more strong{color:var(--ink)}
+@media(min-width:1001px){
+ summary{grid-template-columns:30% 1fr 40px;gap:8px 3%}
+ .job{grid-area:1/1}
+ .time{grid-area:2/1;padding-top:0}
+ .outcome{grid-area:1/2/3/3;font-size:17px}
+ .toggle{grid-area:1/3}
+ .more{margin-left:33%;padding-left:0;border:0}
+ .time span{display:inline}
+ .time span:before{content:' · '}
+}
+@media(max-width:1000px){
+ .more{margin-left:0;margin-right:0;padding-left:20px}
+}
+@media(max-width:759px){
+ .directory{gap:2px 16px;margin:15px 0 24px}
+ .more{border:0;padding:0;margin:0 0 30px;line-height:1.63}
+ .perspective{font-size:16px}
+ .more>div+div{margin-top:18px}
+ .time span{display:inline}
+ .job{grid-column:1;grid-row:1}
+ .outcome{grid-column:1/-1;grid-row:3}
+}
+
 </style>
 </head>
 <body id="top">
@@ -139,41 +172,49 @@ h1{word-spacing:.055em}
 </header>
 <main class="frame">
 <section id="experience" aria-labelledby="career">
-<div class="head"><h2 id="career">Experience</h2><button type="button" class="expand" aria-controls="jobs" aria-expanded="false"><span>Expand all</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<div class="head"><h2 id="career">Experience</h2><button type="button" class="expand" aria-controls="jobs" aria-expanded="true"><span>Collapse all</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<p class="perspective">I started out writing SQL for recurring reports. At Mu Sigma, I began building the models behind operational decisions and the pipelines that ran them every morning. Today, the question I spend the most time on is how to tell when a model gets something wrong, whether that’s a misrouted warranty claim, an unsupported AI answer, or a film missing from a search.</p>
+<div class="directory" role="navigation" aria-label="Jump to a role"><a href="#future-today">Future Today Inc.</a><a href="#causify">CausifyAI</a><a href="#paccar">PACCAR</a><a href="#mu-sigma">Mu Sigma</a><a href="#tcs">TCS</a></div>
 <div id="jobs">
-<details>
+<details id="future-today" open>
  <summary><div class="time">Sep 2026 – Present<span>Tampa, FL</span></div>
  <div class="job"><h3>Future Today Inc.</h3><span>Software Engineer Intern</span></div>
- <p class="outcome">I’m building multilingual search for streaming video. Across 5,600+ test queries, I improved genre classification accuracy from <strong>65.9% to 75.3%</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
- <div class="more"><p>I used MiniLM and E5 embeddings to map English, Hindi, and Spanish queries to 280 genre categories. I reviewed errors in Looker with the content team to distinguish ambiguous labels from classification mistakes.</p>
-<p>For searches that describe a plot, I tested BGE-M3 retrieval and cross-encoder reranking. Measuring the two stages separately helped me spot relevant titles that never reached the reranker.</p></div>
+ <p class="outcome">At Future Today, I work on how a streaming service interprets searches in English, Hindi, and Spanish. I improved genre classification accuracy from <strong>65.9% to 75.3%</strong> on an evaluation set of more than 5,600 queries.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><div><h4>Understanding what a viewer means</h4><p>A search like “something funny about a family at work” could fit several parts of a catalog. I built a Python pipeline that detects language cues, represents a query using MiniLM or E5 embeddings, and ranks likely matches across 280 genre categories. I used logistic regression and rules that keep the predictions consistent with the catalog’s genre hierarchy.</p></div>
+<div><h4>Finding the source of an error</h4><p>I built repeatable training and evaluation runs with synthetic queries. I used Looker to review where predictions went wrong and worked with content and engineering teams to check genre mappings. Some errors called for a change to the classification rules. Others raised a more basic question about which genres the catalog should accept for a particular search.</p></div>
+<div><h4>From genres to individual titles</h4><p>For descriptive searches, I tested BGE-M3 retrieval followed by a cross-encoder that reorders the candidates. I used Recall@K to check whether relevant titles made the shortlist and mean reciprocal rank to see how soon a good match appeared. That distinction mattered for Hindi written in Latin characters, where a missing candidate could never benefit from reranking.</p></div></div>
 </details>
-<details>
+<details id="causify" open>
  <summary><div class="time">May 2025 – May 2026<span>College Park, MD</span></div>
  <div class="job"><h3>CausifyAI</h3><span>Applied AI Researcher</span></div>
- <p class="outcome">I built evaluation tools that let reviewers trace an AI agent’s answer back to the passages it retrieved and the tools it called.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
- <div class="more"><p>I built Python notebooks with LangGraph and LangChain, recorded execution traces, and compared responses with reference answers. I paired automated tests for unsupported claims with human review and packaged the workflows in Docker.</p>
-<p>In a separate set of notebooks, I used difference-in-differences and fixed effects to estimate intervention effects, checking how the groups’ outcomes moved before the intervention.</p></div>
+ <p class="outcome">At the University of Maryland, I built AI research notebooks with CausifyAI. I focused on making an agent’s decisions traceable and giving other researchers a way to reproduce its work.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><div><h4>Following a tool call from start to finish</h4><p>I wrote examples that showed how an agent chooses a tool, carries information between steps, and returns a result that another step can use. I worked with LangChain, LangGraph, BambooAI, PydanticAI, CrewAI, and LlamaIndex. I used Pydantic to validate outputs and Docker to give collaborators a consistent environment.</p></div>
+<div><h4>Testing whether an answer is supported</h4><p>When an answer was wrong, I wanted a reviewer to be able to tell whether the agent had found the right evidence. I logged retrieved passages and execution traces alongside citations, compared answers with a reference set, and added regression tests. Human review helped catch claims that automated checks missed.</p></div>
+<div><h4>Measuring the effect of a change</h4><p>I also built notebooks on A/B testing, confidence intervals, and causal inference. In the difference-in-differences examples, I checked whether groups followed similar trends before an intervention and used fixed effects to account for persistent differences between them.</p></div></div>
 </details>
-<details>
+<details id="paccar" open>
  <summary><div class="time">Jun – Aug 2025<span>Lewisville, TX</span></div>
  <div class="job"><h3>PACCAR</h3><span>Data Scientist Intern</span></div>
- <p class="outcome">I automated the first pass through warranty claims, saving the quality team <strong>about an hour of review each day</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
- <div class="more"><p>I used a collection of 15 million service records to build a pipeline that distinguished software issues from hardware failures. I combined repair notes with claim data, compared classifiers in MLflow, and achieved 0.80 weighted F1 with a random forest.</p>
-<p>I deployed the daily workflow on AWS EC2 and used SHAP to explain individual predictions. Tableau dashboards backed by Snowflake helped the team investigate recurring issues.</p></div>
+ <p class="outcome">I built and deployed a classifier for PACCAR’s Global Quality Advanced Analytics team. It sorted warranty claims into software and hardware review queues, saving reviewers <strong>about an hour each day</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><div><h4>Reading repair notes at scale</h4><p>Technicians often describe a repair in shorthand. A note about a software update can mention the same component as a note about replacing it. Working with more than 15 million service records, I combined the text of each repair with structured information about parts and costs. I used Python, PySpark, NLTK, and spaCy to prepare the text and derived TF-IDF and embedding features.</p></div>
+<div><h4>Choosing a classifier for the daily queue</h4><p>I compared logistic regression, decision trees, XGBoost, CatBoost, and random forests in MLflow. I logged parameters, metrics, and model artifacts so I could revisit each run. With an uneven mix of claim types, I checked precision and recall for each class. The random forest achieved a <strong>weighted F1 score of 0.80</strong>.</p></div>
+<div><h4>Helping analysts investigate recurring issues</h4><p>I deployed the batch workflow on AWS EC2 and built Tableau dashboards backed by Snowflake. I used SHAP to explain which features influenced a particular classification and LDA topic modeling to find themes across many claims. That gave the team a way to investigate both individual routing decisions and recurring quality issues.</p></div></div>
 </details>
-<details>
+<details id="mu-sigma" open>
  <summary><div class="time">Oct 2021 – Jun 2024<span>India</span></div>
  <div class="job"><h3>Mu Sigma</h3><span>Data Scientist</span></div>
- <p class="outcome">I built forecasting and inventory tools for a Fortune 100 retailer. Over 18 months, the online order fill rate rose <strong>from 20% to 40%</strong> across Spain, Portugal, and France.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
- <div class="more"><p>I built PySpark and Airflow pipelines that processed about 30 million rows daily across four warehouses and 30,000+ products. I compared ARIMA, SARIMA, and Prophet forecasts and gave planners a Streamlit tool to review stock transfers. The wider replenishment program contributed to $8M in EBIT savings.</p>
-<p>I also trained a CatBoost model on SageMaker that helped reduce split shipments by 5%. Optimizing the SQL and dbt models behind ten Tableau dashboards cut query time from five minutes to one.</p></div>
+ <p class="outcome">I worked with a Fortune 100 retailer on how to distribute inventory across four warehouses. Over 18 months, the online order fill rate in Spain, Portugal, and France rose <strong>from 20% to 40%</strong>. The broader replenishment program contributed to <strong>$8 million in EBIT savings</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><div><h4>Turning forecasts into stock transfers</h4><p>Each day, planners needed to know what to move between warehouses and how much to send. I forecast demand 7 to 14 days ahead, comparing ARIMA, SARIMA, and Prophet with moving averages. I combined those forecasts with on-hand stock, inbound shipments, goods already in transit, and warehouse capacity to recommend transfers across more than 30,000 products.</p></div>
+<div><h4>Giving planners control</h4><p>I built a Streamlit app that let planners change shipment parameters and inspect the resulting recommendations before acting on them. They used it daily, and stock-transfer recommendation accuracy improved by <strong>25%</strong>.</p></div>
+<div><h4>Keeping orders together</h4><p>A product can be in stock and still force a second shipment if the rest of the basket sits elsewhere. I trained a CatBoost model on AWS SageMaker using sales velocity, products frequently bought together, volume, and inventory. I compared the affected product groups with baseline trends before and after the assortment change. Split shipments fell by <strong>5%</strong>.</p></div>
+<div><h4>Keeping five daily pipelines running</h4><p>I built five parameterized Airflow pipelines processing about <strong>30 million rows a day</strong> with Python, SQL, PySpark, Databricks, and Snowflake. I added data checks, forecast validation, Jenkins tests, and alerts for failed runs. I monitored changes in model inputs and predictions and worked with engineers to resolve failures across development, QA, and production.</p></div>
+<div><h4>Making the results usable across teams</h4><p>I centralized KPI definitions in dbt and optimized Snowflake views and joins. Query time fell from <strong>five minutes to one</strong> across ten Tableau dashboards. I presented trade-offs to product leaders and operations executives, and coached two to three teammates through code reviews and technical walkthroughs.</p></div></div>
 </details>
-<details>
+<details id="tcs" open>
  <summary><div class="time">Sep 2020 – Sep 2021<span>India</span></div>
  <div class="job"><h3>Tata Consultancy Services</h3><span>Data Analyst</span></div>
- <p class="outcome">I automated recurring reports in Python and SQL so analysts could spend less time preparing data.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
- <div class="more"><p>I traced slow queries, revised the SQL, and added checks for inconsistent inputs before the team shared reports with stakeholders.</p></div>
+ <p class="outcome">I started in analytics at Tata Consultancy Services, where I moved recurring stakeholder reports from manual preparation into Python and SQL.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><div><h4>Making recurring reports easier to run</h4><p>I tuned the queries behind the reports and automated checks for inconsistent data. That reduced the preparation work for analysts and gave the people using the reports more consistent results.</p></div></div>
 </details>
 </div>
 </section>
@@ -182,7 +223,8 @@ h1{word-spacing:.055em}
 <div class="school"><div class="time">May 2026<span>College Park, MD</span></div>
 <div><h3>University of Maryland, College Park</h3>
 <p>MS in Data Science &nbsp;·&nbsp; GPA 3.97/4.0</p>
-<p>As a graduate teaching assistant for Advanced Machine Learning, I mentored 140 students, wrote tutorials on Bayesian methods, and built Docker environments for course projects.</p>
+<p><strong>Graduate Teaching Assistant · MSML610, Advanced Machine Learning</strong><br>Summer and Fall 2025</p>
+<p>I mentored 140 students working with PyTorch and TensorFlow on convolutional networks, recurrent models, and transformers. I wrote tutorials on Bayesian methods and built Docker environments so students and instructors could run and evaluate projects under the same conditions.</p>
 </div></div>
 </section>
 </main>
@@ -203,6 +245,9 @@ toggle.addEventListener('click',()=>{
  for(const job of jobs)job.open=open;
  sync();
 });
+for(const link of document.querySelectorAll('.directory a')){
+ link.addEventListener('click',()=>{document.getElementById(link.hash.slice(1)).open=true});
+}
 for(const job of jobs)job.addEventListener('toggle',sync);
 // Draw a deterministic ink landscape once per viewport size.
 const surface=document.querySelector('canvas');
