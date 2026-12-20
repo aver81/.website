@@ -63,7 +63,7 @@ h3{font-size:clamp(23px,2vw,30px);letter-spacing:-.04em;line-height:1.16}
 .outcome strong{color:var(--ink);font-weight:650}
 .more{max-width:750px;margin:-6px 7% 36px 22%;padding:4px 0 4px 24px;border-left:2px solid #d5794e}
 .more p+p{margin-top:12px}
-#education{margin-top:62px}
+#research,#education{margin-top:62px}
 .school{padding:32px 0;gap:30px;align-items:start}
 .school .time{width:calc(22% - 30px);flex:none}
 .school p{margin-top:8px;max-width:725px}
@@ -93,14 +93,14 @@ main{padding:42px 0 50px}.head{margin-bottom:22px}h2{font-size:36px}.expand{font
 summary{padding:25px 0;grid-template-columns:1fr 36px;gap:7px}
 .time{font-size:13px;grid-column:1/-1}.time span{display:inline;font-size:inherit}.time span:before{content:' · '}
 .outcome{grid-row:3;grid-column:1/-1;margin-top:7px}.toggle{grid-column:2;width:34px;height:34px}
-.more{margin:0 0 24px;padding-left:15px}#education{margin-top:36px}
+.more{margin:0 0 24px;padding-left:15px}#research,#education{margin-top:36px}
 .school{display:block;padding-block:23px}.school .time{width:100%;margin-bottom:8px}
 footer .frame{padding:38px 0}.address{font-size:clamp(19px,5.5vw,30px)}
 }
 @media(max-width:375px){.icons{gap:10px}.navend{gap:12px}.expand{font-size:12px}h2{font-size:31px}.location{font-size:13px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 h1{word-spacing:.055em}
-#experience,#education{scroll-margin-top:32px}
+#experience,#research,#education{scroll-margin-top:32px}
 @media(min-width:760px) and (max-width:1050px){
  .mast:before{background:linear-gradient(101deg,#fcfaf4 16%,rgba(252,250,244,.96) 40%,rgba(252,250,244,.82) 47%,transparent 67%)}
 }
@@ -143,6 +143,11 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
  .outcome{grid-column:1/-1;grid-row:3}
 }
 
+@media(min-width:760px) and (max-width:900px){
+ nav{gap:18px;font-size:14px}
+ .menu,.navend,.icons{gap:14px}
+ .resume{padding-inline:13px}
+}
 </style>
 </head>
 <body id="top">
@@ -152,7 +157,7 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
 <div class="frame">
 <nav aria-label="Main">
 <a class="brand" aria-label="Aayush Verma home" href="#top"><svg viewBox="0 0 66 42" fill="currentColor" aria-hidden="true"><path d="M0 39 19 3h6l18 36h-9L22 14 9 39zM31 3h9l7 15 8-15h9L47 36z"/><circle cx="21" cy="34" r="4" fill="#db673d"/></svg></a>
-<div class="menu"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+<div class="menu"><a href="#experience">Experience</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
 <div class="navend"><div class="icons">
 <a aria-label="GitHub" href="https://github.com/aver81/"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8 0-.8 0-.8 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.7 1.4 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.5 4.9 18.5 5.2 18.5 5.2c.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
 <a aria-label="LinkedIn" href="https://www.linkedin.com/in/aayushverma1/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="1" width="22" height="22" rx="3"/><path stroke="#fcfaf4" stroke-width="3" d="M6 10v9m5-9v9m0-5a3.5 3.5 0 0 1 7 0v5"/><circle cx="6" cy="6" r="1.7" fill="#fcfaf4"/></svg></a>
@@ -170,7 +175,7 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
 <section id="experience" aria-labelledby="career">
 <div class="head"><h2 id="career">Experience</h2><button type="button" class="expand" aria-controls="jobs" aria-expanded="true"><span>Collapse all</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
 <p class="perspective">I started out writing SQL for recurring reports. At Mu Sigma, I began building the models behind operational decisions and the pipelines that ran them every morning. Today, the question I spend the most time on is how to tell when a model gets something wrong, whether that’s a misrouted warranty claim, an unsupported AI answer, or a film missing from a search.</p>
-<div class="directory" role="navigation" aria-label="Jump to a role"><a href="#future-today">Future Today Inc.</a><a href="#causify">CausifyAI</a><a href="#paccar">PACCAR</a><a href="#mu-sigma">Mu Sigma</a><a href="#tcs">TCS</a></div>
+<div class="directory" role="navigation" aria-label="Jump to a role"><a href="#future-today">Future Today Inc.</a><a href="#paccar">PACCAR</a><a href="#mu-sigma">Mu Sigma</a><a href="#tcs">TCS</a></div>
 <div id="jobs">
 <details id="future-today" open>
  <summary><div class="time">Sep 2026 – Present<span>Tampa, FL</span></div>
@@ -179,14 +184,6 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
  <div class="more"><div><h4>Understanding what a viewer means</h4><p>A search like “something funny about a family at work” could fit several parts of a catalog. I built a Python pipeline that detects language cues, represents a query using MiniLM or E5 embeddings, and ranks likely matches across 280 genre categories. I used logistic regression and rules that keep the predictions consistent with the catalog’s genre hierarchy.</p></div>
 <div><h4>Finding the source of an error</h4><p>I built repeatable training and evaluation runs with synthetic queries. I used Looker to review where predictions went wrong and worked with content and engineering teams to check genre mappings. Some errors called for a change to the classification rules. Others raised a more basic question about which genres the catalog should accept for a particular search.</p></div>
 <div><h4>From genres to individual titles</h4><p>For descriptive searches, I tested BGE-M3 retrieval followed by a cross-encoder that reorders the candidates. I used Recall@K to check whether relevant titles made the shortlist and mean reciprocal rank to see how soon a good match appeared. That distinction mattered for Hindi written in Latin characters, where a missing candidate could never benefit from reranking.</p></div></div>
-</details>
-<details id="causify" open>
- <summary><div class="time">May 2025 – May 2026<span>College Park, MD</span></div>
- <div class="job"><h3>CausifyAI</h3><span>Applied AI Researcher</span></div>
- <p class="outcome">At the University of Maryland, I built AI research notebooks with CausifyAI. I focused on making an agent’s decisions traceable and giving other researchers a way to reproduce its work.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
- <div class="more"><div><h4>Following a tool call from start to finish</h4><p>I wrote examples that showed how an agent chooses a tool, carries information between steps, and returns a result that another step can use. I worked with LangChain, LangGraph, BambooAI, PydanticAI, CrewAI, and LlamaIndex. I used Pydantic to validate outputs and Docker to give collaborators a consistent environment.</p></div>
-<div><h4>Testing whether an answer is supported</h4><p>When an answer was wrong, I wanted a reviewer to be able to tell whether the agent had found the right evidence. I logged retrieved passages and execution traces alongside citations, compared answers with a reference set, and added regression tests. Human review helped catch claims that automated checks missed.</p></div>
-<div><h4>Measuring the effect of a change</h4><p>I also built notebooks on A/B testing, confidence intervals, and causal inference. In the difference-in-differences examples, I checked whether groups followed similar trends before an intervention and used fixed effects to account for persistent differences between them.</p></div></div>
 </details>
 <details id="paccar" open>
  <summary><div class="time">Jun – Aug 2025<span>Lewisville, TX</span></div>
@@ -213,6 +210,17 @@ h4{font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:
  <div class="more"><div><h4>Making recurring reports easier to run</h4><p>I tuned the queries behind the reports and automated checks for inconsistent data. That reduced the preparation work for analysts and gave the people using the reports more consistent results.</p></div></div>
 </details>
 </div>
+</section>
+<section id="research" aria-labelledby="research-title">
+<div class="head"><h2 id="research-title">Applied AI Research</h2></div>
+<details id="causify" open>
+ <summary><div class="time">May 2025 – May 2026<span>College Park, MD</span></div>
+ <div class="job"><h3>CausifyAI</h3><span>Applied AI Researcher</span></div>
+ <p class="outcome">At the University of Maryland, I built AI research notebooks with CausifyAI. I focused on making an agent’s decisions traceable and giving other researchers a way to reproduce its work.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><div><h4>Following a tool call from start to finish</h4><p>I wrote examples that showed how an agent chooses a tool, carries information between steps, and returns a result that another step can use. I worked with LangChain, LangGraph, BambooAI, PydanticAI, CrewAI, and LlamaIndex. I used Pydantic to validate outputs and Docker to give collaborators a consistent environment.</p></div>
+<div><h4>Testing whether an answer is supported</h4><p>When an answer was wrong, I wanted a reviewer to be able to tell whether the agent had found the right evidence. I logged retrieved passages and execution traces alongside citations, compared answers with a reference set, and added regression tests. Human review helped catch claims that automated checks missed.</p></div>
+<div><h4>Measuring the effect of a change</h4><p>I also built notebooks on A/B testing, confidence intervals, and causal inference. In the difference-in-differences examples, I checked whether groups followed similar trends before an intervention and used fixed effects to account for persistent differences between them.</p></div></div>
+</details>
 </section>
 <section id="education" aria-labelledby="school">
 <div class="head"><h2 id="school">Education</h2></div>
