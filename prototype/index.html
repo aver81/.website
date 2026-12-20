@@ -2,82 +2,296 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aayush Verma | Data Scientist &amp; ML Engineer</title>
-<meta name="description" content="Professional portfolio of Aayush Verma. Search, forecasting, data engineering, and how teams use the work.">
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://www.aayush-verma.com/prototype/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Aayush Verma | Data Scientist &amp; ML Engineer">
-<meta property="og:description" content="Professional portfolio of Aayush Verma. Search, forecasting, data engineering, and how teams use the work.">
-<meta property="og:url" content="https://www.aayush-verma.com/prototype/">
-<meta property="og:image" content="https://www.aayush-verma.com/prototype/social-preview.png">
-<meta property="og:image:alt" content="Aayush Verma, Data Scientist and ML Engineer">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aayush Verma | Data Scientist &amp; ML Engineer">
-<meta name="twitter:description" content="Professional portfolio of Aayush Verma. Search, forecasting, data engineering, and how teams use the work.">
-<meta name="twitter:image" content="https://www.aayush-verma.com/prototype/social-preview.png">
-<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<meta name="description" content="Aayush Verma, a data scientist and ML engineer based in Tampa. Explore his work in multilingual search, forecasting, AI evaluation and applied NLP.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#fcfaf4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700&amp;family=Source+Serif+4:opsz,wght@48,400;48,500&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fcfaf4;--ink:#112e45;--dim:#485f6d;--line:#d2d9d7;--blue:#14567e;--serif:"Source Serif 4",Georgia,serif;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 "DM Sans",Arial,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.05em}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--blue)}
+button{font:inherit;cursor:pointer;border:0;padding:0;background:none;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dd713c;outline-offset:5px}
+svg{display:block;flex:none}
+.frame{width:min(86%,1190px);margin:auto}
+.mast{position:relative;isolation:isolate;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.mast:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#fcfaf4 5%,rgba(252,250,244,.99) 31%,rgba(252,250,244,.93) 41%,rgba(252,250,244,.52) 53%,transparent 66%)}
+nav,.icons,.navend,.menu,.button,.actions,.location,.head,footer .frame,.footlinks,summary,.school,.expand{display:flex;align-items:center}
+nav{height:86px;font-size:15px;font-weight:600;gap:clamp(30px,5vw,90px);border-bottom:1px solid #16344a26}
+.brand{width:54px}
+.brand svg{width:100%}
+.menu,.icons,.navend{gap:30px}
+.navend{margin-left:auto}
+.icons{gap:19px}
+.icons a{padding-block:10px}
+.icons svg{width:20px;height:20px}
+.menu a,.icons a{transition:color .15s}
+.menu a:hover,.icons a:hover{color:#ae4725}
+.button{display:inline-flex;justify-content:center;gap:14px;font-weight:600;font-size:15px;border-radius:100px;padding:13px 24px;background:var(--ink);color:white;transition:background .2s,transform .2s}
+.button:hover{color:white;background:var(--blue);transform:translateY(-2px)}
+.resume{color:var(--ink);background:transparent;border:1px solid var(--ink);padding:8px 18px;font-size:14px;gap:10px}
+.intro{padding:clamp(78px,7.1vw,115px) 0 clamp(94px,9vw,152px)}
+.location{gap:10px;color:#36586a;font-weight:500;font-size:14px}
+.location:before{content:'';height:8px;width:8px;border-radius:50%;background:#288262;box-shadow:0 0 0 4px #298b661c;margin-left:4px}
+h1{margin:18px 0 11px -0.045em;font-size:clamp(68px,7.4vw,108px);letter-spacing:-.063em;font-weight:500}
+.role{font-size:clamp(24px,2.1vw,34px);line-height:1.35;letter-spacing:-.045em;font-weight:500}
+.bio{margin:21px 0 30px;max-width:min(43vw,490px);color:#334f61;font-size:clamp(17px,1.32vw,20px);letter-spacing:-.012em}
+.actions{gap:26px}.email{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+main{padding:clamp(56px,5vw,90px) 0 86px}
+h2{font-size:clamp(40px,4vw,62px)}
+.head{justify-content:space-between;margin-bottom:34px}
+.expand{gap:10px;color:var(--blue);font-size:14px;font-weight:600;padding:10px 0}
+details,.school{border-top:1px solid var(--line)}
+summary{list-style:none;align-items:start;cursor:pointer;display:grid;grid-template-columns:20% 28% 1fr 40px;padding:34px 0;gap:2%}
+summary::-webkit-details-marker{display:none}
+summary:hover h3,details[open] h3{color:var(--blue)}
+summary:hover .toggle,details[open] .toggle{background:var(--ink);color:white}
+.toggle{width:38px;height:38px;border:1px solid #a9bbbf;border-radius:50%;display:grid;place-items:center;transition:.2s}
+details[open] .toggle svg,.expand[aria-expanded=true] svg{transform:rotate(45deg)}
+.time{font-size:14px;color:var(--dim);padding-top:3px}
+.time span,.job span{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+h3{font-size:clamp(23px,2vw,30px);letter-spacing:-.04em;line-height:1.16}
+.outcome,.more,.school p{color:#314c5d;letter-spacing:-.012em}
+.outcome strong{color:var(--ink);font-weight:650}
+.more{max-width:750px;margin:-6px 7% 36px 22%;padding:4px 0 4px 24px;border-left:2px solid #d5794e}
+.more p+p{margin-top:12px}
+#education{margin-top:62px}
+.school{padding:32px 0;gap:30px;align-items:start}
+.school .time{width:calc(22% - 30px);flex:none}
+.school p{margin-top:8px;max-width:725px}
+.school p+p{color:var(--dim)}
+footer{background:#112e45;color:var(--paper)}
+footer .frame{padding:54px 0;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:#ffb292}
+.footlinks{gap:24px;font-size:15px}
+footer p{color:#bfced7;font-size:14px;margin-bottom:6px}
+.address{font:400 clamp(23px,2.6vw,40px)/1.25 var(--serif);letter-spacing:-.04em}
+.skip{position:absolute;left:-999px}.skip:focus{top:8px;left:10px;z-index:9;background:white}
+@media(max-width:1000px){
+.frame{width:90%}.menu,.navend{gap:20px}
+summary{grid-template-columns:31% 1fr 40px;gap:8px 4%}.time{grid-column:1;grid-row:2;padding:0}.job{grid-row:1}.outcome{grid-column:2;grid-row:1/3}.toggle{grid-column:3;grid-row:1}.more{margin-left:0}
+.school .time{width:calc(35% - 30px)}
+}
+@media(max-width:759px){
+.frame{width:88%}nav{height:72px;gap:14px}.menu{display:none}.brand{width:46px}.icons{gap:15px}.navend{gap:19px}.resume{padding:7px 13px;font-size:13px;gap:7px}
+canvas{inset:auto 0 0;height:clamp(260px,68vw,360px)}
+.mast:before{background:linear-gradient(#fcfaf4,transparent 35%);top:auto;height:clamp(260px,68vw,360px)}
+.intro{padding:46px 0 clamp(225px,59vw,320px)}
+h1{font-size:clamp(44px,12.1vw,78px);margin-top:17px}
+.role{font-size:clamp(21px,5.25vw,28px)}
+.bio{max-width:490px;font-size:16px;margin:18px 0 24px}
+.actions{gap:19px}.button:not(.resume){padding:12px 17px;gap:10px}.email,.actions .button{font-size:14px}
+main{padding:42px 0 50px}.head{margin-bottom:22px}h2{font-size:36px}.expand{font-size:13px;gap:5px}
+summary{padding:25px 0;grid-template-columns:1fr 36px;gap:7px}
+.time{font-size:13px;grid-column:1/-1}.time span{display:inline;font-size:inherit}.time span:before{content:' · '}
+.outcome{grid-row:3;grid-column:1/-1;margin-top:7px}.toggle{grid-column:2;width:34px;height:34px}
+.more{margin:0 0 24px;padding-left:15px}#education{margin-top:36px}
+.school{display:block;padding-block:23px}.school .time{width:100%;margin-bottom:8px}
+footer .frame{padding:38px 0}.address{font-size:clamp(19px,5.5vw,30px)}
+}
+@media(max-width:375px){.icons{gap:10px}.navend{gap:12px}.expand{font-size:12px}h2{font-size:31px}.actions{gap:12px}.actions .button:not(.resume){padding-inline:13px}.location{font-size:13px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body class="prototype-home">
-<a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<header class="top"><a class="brand" href="./">Aayush Verma</a><nav class="navlinks" aria-label="Primary"><a href="./experience/">Experience</a><a href="/resume.pdf">Résumé (PDF)</a><a href="https://github.com/aver81">GitHub</a><a href="mailto:aver23@umd.edu">Email</a><a href="https://www.linkedin.com/in/aayushverma1">LinkedIn</a></nav></header>
-<main id="main" tabindex="-1">
-<header class="index-intro">
-<div><h1>Data Scientist &amp; ML Engineer</h1>
-<p class="intro">I build systems that help people find things and make decisions: a film from a half-remembered plot, the right warehouse to replenish, or the warranty claims that need a closer look.</p>
-<div class="actions"><a class="button primary" href="./future-today/">Read the search case study <span aria-hidden="true">&nbsp;↗</span></a></div></div>
-<aside class="identity" aria-labelledby="through-line"><h2 class="label" id="through-line">What I bring to a team</h2><dl>
-<div><dt>Modeling</dt><dd>Search relevance, demand forecasting, and text classification.</dd></div>
-<div><dt>Engineering</dt><dd>Scheduled pipelines, data checks, and tools people can use without me.</dd></div>
-<div><dt>Working with people</dt><dd>Define what success means with the team, then explain the trade-offs.</dd></div></dl></aside>
+<body id="top">
+<a class="skip" href="#experience">Skip to experience</a>
+<header class="mast">
+<canvas aria-hidden="true"></canvas>
+<div class="frame">
+<nav aria-label="Main">
+<a class="brand" aria-label="Aayush Verma home" href="#top"><svg viewBox="0 0 66 42" fill="currentColor" aria-hidden="true"><path d="M0 39 19 3h6l18 36h-9L22 14 9 39zM31 3h9l7 15 8-15h9L47 36z"/><circle cx="21" cy="34" r="4" fill="#db673d"/></svg></a>
+<div class="menu"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+<div class="navend"><div class="icons">
+<a aria-label="GitHub" href="https://github.com/aver81/"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8 0-.8 0-.8 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.7 1.4 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.5 4.9 18.5 5.2 18.5 5.2c.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/in/aayushverma1/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="1" width="22" height="22" rx="3"/><path stroke="#fcfaf4" stroke-width="3" d="M6 10v9m5-9v9m0-5a3.5 3.5 0 0 1 7 0v5"/><circle cx="6" cy="6" r="1.7" fill="#fcfaf4"/></svg></a>
+<a aria-label="Email" href="mailto:aayush.vermajobs@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 5l10 8 10-8"/></svg></a>
+</div><a class="button resume" href="/resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</nav>
+<div class="intro">
+<div class="location">Open to work &nbsp;·&nbsp; Tampa, FL</div>
+<h1>Aayush Verma</h1>
+<p class="role">Data Scientist &amp; ML Engineer</p>
+<p class="bio">I build machine learning systems for everyday decisions. At Future Today, I’m working on how people search for movies across English, Hindi, and Spanish.</p>
+<div class="actions"><a class="button" href="#experience">View experience <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="email" href="mailto:aayush.vermajobs@gmail.com">Get in touch <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</div></div>
 </header>
-<section class="band" aria-labelledby="work-title"><div class="band-title"><h2 id="work-title">Professional experience</h2></div>
-<div class="entries"><article class="entry" id="future-today" aria-labelledby="future-today-title">
-<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/future-today-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Streaming search</p></div><h3 id="future-today-title">Future Today</h3><p class="role-info">Software Engineer Intern<small>Tampa, FL · Sep 2026 to present</small></p></div>
-<div class="role-content"><p class="summary">I lead the redesign of streaming search for people who remember a plot or a scene but not the title. I built and evaluated a retrieval-and-reranking pipeline, expanded search beyond movies and TV, and built a Redis cache so repeat queries don’t need to rerun the whole pipeline.</p>
-
-<a class="story-link" href="./experience/#future-today" aria-label="Read more about this work: Future Today">Read more about this work</a>
-</div></article>
-<article class="entry" id="causifyai" aria-labelledby="causifyai-title">
-<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/causify-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Agent workflows and causal inference</p></div><h3 id="causifyai-title">CausifyAI / University of Maryland-College Park</h3><p class="role-info">Applied AI Research<small>College Park, MD · May 2025 to May 2026</small></p></div>
-<div class="role-content"><p class="summary">I contributed to AgenticEDA, a multi-agent framework for exploratory data analysis, and built Python agent workflows with LangGraph, LangChain, BambooAI, PydanticAI, CrewAI, and LlamaIndex. I used Docker and unit tests to make the workflows reproducible, designed an LLM evaluation framework for retrieval quality, hallucinations, and regressions, and built a separate causal inference workflow using difference-in-differences, fixed effects, and pre-trend validation.</p>
-
-<a class="story-link" href="./experience/#causifyai" aria-label="Read more about this work: CausifyAI">Read more about this work</a>
-</div></article>
-<article class="entry" id="umd" aria-labelledby="umd-title">
-<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/umd-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Graduate teaching</p></div><h3 id="umd-title">University of Maryland-College Park</h3><p class="role-info">Graduate Teaching Assistant, Advanced Machine Learning<small>College Park, MD · Summer and Fall 2025</small></p></div>
-<div class="role-content"><p class="summary">I was a graduate teaching assistant for MSML610 (Advanced Machine Learning) in Summer 2025 and Fall 2025. It was a different side of machine learning from my project work: supporting students as they learned the material.</p>
-
-<a class="story-link" href="./experience/#umd" aria-label="Read more about this work: University of Maryland-College Park">Read more about this work</a>
-</div></article>
-<article class="entry" id="paccar" aria-labelledby="paccar-title">
-<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/paccar-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Warranty claim triage</p></div><h3 id="paccar-title">PACCAR</h3><p class="role-info">Data Scientist Intern, Global Quality Advanced Analytics<small>Lewisville, TX · Jun to Aug 2025</small></p></div>
-<div class="role-content"><p class="summary">I built an NLP pipeline to triage software versus hardware warranty claims using a corpus of 15M+ service records. I used Python, PySpark, NLTK, and spaCy to turn repair narratives into TF-IDF and embedding features, then benchmarked XGBoost, CatBoost, and Random Forest in MLflow. Random Forest reached <strong>0.80 weighted F1</strong>. I deployed daily triage on AWS EC2, saving the quality team <strong>about an hour of manual review per day</strong>, and used SHAP, topic modeling, and Snowflake-backed Tableau dashboards to investigate recurring issues and monitor performance.</p>
-
-<div class="related"><a class="story-link" href="./experience/#paccar" aria-label="Read more about this work: PACCAR">Read more about this work</a><a class="story-link" href="./paccar/">Case study: From warranty claims to daily triage <span aria-hidden="true">&nbsp;↗</span></a></div></div></article>
-<article class="entry feature-entry" id="mu-sigma" aria-labelledby="mu-sigma-title">
-<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--square" src="./logos/mu-sigma-sharp.webp" width="54" height="48" alt="" decoding="async"><p class="label">Forecasting, engineering, and decisions</p></div><h3 id="mu-sigma-title">Mu Sigma</h3><p class="role-info">Data Scientist, Replenishment &amp; Operations Analytics<small>India · Oct 2021 to Jun 2024</small></p></div>
-<div class="role-content"><p class="summary">I worked on a Fortune 100 retailer’s replenishment and operations across four regional warehouses, from forecasting demand and recommending stock transfers to giving planners tools to challenge those recommendations. I also partnered with product, engineering, and operations teams on KPI definitions, trade-offs, and recommendations for senior leadership.</p>
-<dl class="facets"><div><dt>Forecasting and allocation</dt><dd>I built daily stock-transfer pipelines and tested ARIMA, SARIMA, Prophet, and moving-average baselines. In Spain, Portugal, and France, the allocation work helped raise online fill rate from 20% to 40% over 18 months.</dd></div>
-<div><dt>Data engineering and reliability</dt><dd>I built PySpark and Airflow workflows, then refactored Snowflake models behind 10 Tableau dashboards. KPI query time fell from five minutes to one.</dd></div>
-<div><dt>Planner tools and communication</dt><dd>I built a Streamlit app so planners could adjust shipment parameters and compare recommendations. I used business reviews and stakeholder presentations to explain the trade-offs and recommend next steps.</dd></div></dl>
-<div class="related"><a class="story-link" href="./experience/#mu-sigma" aria-label="Read more about this work: Mu Sigma">Read more about this work</a><a class="story-link" href="./mu-sigma/">Case study: The SKU counted twice <span aria-hidden="true">&nbsp;↗</span></a></div></div></article>
-<article class="entry" id="tcs" aria-labelledby="tcs-title">
-<div class="role-heading"><div class="role-kicker"><img class="brand-mark brand-mark--wide" src="./logos/tcs-sharp.webp" width="132" height="48" alt="" decoding="async"><p class="label">Reporting and data validation</p></div><h3 id="tcs-title">Tata Consultancy Services</h3><p class="role-info">Data Analyst<small>India · Sep 2020 to Sep 2021</small></p></div>
-<div class="role-content"><p class="summary">I moved recurring stakeholder reports from manual steps into Python and SQL. I tuned the queries and automated data checks, reducing prep work and making the reports more consistent.</p>
-
-<a class="story-link" href="./experience/#tcs" aria-label="Read more about this work: Tata Consultancy Services">Read more about this work</a>
-</div></article></div></section>
-<div class="aside-band"><section class="note-card"><h2>Education</h2><p class="education-brand"><img class="brand-mark brand-mark--wide" src="./logos/umd-sharp.webp" width="132" height="48" alt="" decoding="async"><span><strong>University of Maryland-College Park</strong><br>MS in Data Science, 2026<br>GPA: 3.97/4.0</span></p></section>
-<section class="note-card"><h2>Outside work</h2><p>I follow Formula 1 and watch anime. The long arcs are the part I like.</p></section></div>
-</main>
-<footer class="bottom"><span class="preview">Portfolio prototype</span><a href="/">Live portfolio</a></footer>
+<main class="frame">
+<section id="experience" aria-labelledby="career">
+<div class="head"><h2 id="career">Experience</h2><button type="button" class="expand" aria-controls="jobs" aria-expanded="false"><span>Expand all</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<div id="jobs">
+<details>
+ <summary><div class="time">Sep 2026 – Present<span>Tampa, FL</span></div>
+ <div class="job"><h3>Future Today Inc.</h3><span>Software Engineer Intern</span></div>
+ <p class="outcome">I’m building multilingual search for streaming video. Across 5,600+ test queries, I improved genre classification accuracy from <strong>65.9% to 75.3%</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><p>I used MiniLM and E5 embeddings to map English, Hindi, and Spanish queries to 280 genre categories. I reviewed errors in Looker with the content team to distinguish ambiguous labels from classification mistakes.</p>
+<p>For searches that describe a plot, I tested BGE-M3 retrieval and cross-encoder reranking. Measuring the two stages separately helped me spot relevant titles that never reached the reranker.</p></div>
+</details>
+<details>
+ <summary><div class="time">May 2025 – May 2026<span>College Park, MD</span></div>
+ <div class="job"><h3>CausifyAI</h3><span>Applied AI Researcher</span></div>
+ <p class="outcome">I built evaluation tools that let reviewers trace an AI agent’s answer back to the passages it retrieved and the tools it called.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><p>I built Python notebooks with LangGraph and LangChain, recorded execution traces, and compared responses with reference answers. I paired automated tests for unsupported claims with human review and packaged the workflows in Docker.</p>
+<p>In a separate set of notebooks, I used difference-in-differences and fixed effects to estimate intervention effects, checking how the groups’ outcomes moved before the intervention.</p></div>
+</details>
+<details>
+ <summary><div class="time">Jun – Aug 2025<span>Lewisville, TX</span></div>
+ <div class="job"><h3>PACCAR</h3><span>Data Scientist Intern</span></div>
+ <p class="outcome">I automated the first pass through warranty claims, saving the quality team <strong>about an hour of review each day</strong>.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><p>I used a collection of 15 million service records to build a pipeline that distinguished software issues from hardware failures. I combined repair notes with claim data, compared classifiers in MLflow, and achieved 0.80 weighted F1 with a random forest.</p>
+<p>I deployed the daily workflow on AWS EC2 and used SHAP to explain individual predictions. Tableau dashboards backed by Snowflake helped the team investigate recurring issues.</p></div>
+</details>
+<details>
+ <summary><div class="time">Oct 2021 – Jun 2024<span>India</span></div>
+ <div class="job"><h3>Mu Sigma</h3><span>Data Scientist</span></div>
+ <p class="outcome">I built forecasting and inventory tools for a Fortune 100 retailer. Over 18 months, the online order fill rate rose <strong>from 20% to 40%</strong> across Spain, Portugal, and France.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><p>I built PySpark and Airflow pipelines that processed about 30 million rows daily across four warehouses and 30,000+ products. I compared ARIMA, SARIMA, and Prophet forecasts and gave planners a Streamlit tool to review stock transfers. The wider replenishment program contributed to $8M in EBIT savings.</p>
+<p>I also trained a CatBoost model on SageMaker that helped reduce split shipments by 5%. Optimizing the SQL and dbt models behind ten Tableau dashboards cut query time from five minutes to one.</p></div>
+</details>
+<details>
+ <summary><div class="time">Sep 2020 – Sep 2021<span>India</span></div>
+ <div class="job"><h3>Tata Consultancy Services</h3><span>Data Analyst</span></div>
+ <p class="outcome">I automated recurring reports in Python and SQL so analysts could spend less time preparing data.</p><span class="toggle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+ <div class="more"><p>I traced slow queries, revised the SQL, and added checks for inconsistent inputs before the team shared reports with stakeholders.</p></div>
+</details>
 </div>
+</section>
+<section id="education" aria-labelledby="school">
+<div class="head"><h2 id="school">Education</h2></div>
+<div class="school"><div class="time">May 2026<span>College Park, MD</span></div>
+<div><h3>University of Maryland, College Park</h3>
+<p>MS in Data Science &nbsp;·&nbsp; GPA 3.97/4.0</p>
+<p>As a graduate teaching assistant for Advanced Machine Learning, I mentored 140 students, wrote tutorials on Bayesian methods, and built Docker environments for course projects.</p>
+</div></div>
+</section>
+</main>
+<footer id="contact"><div class="frame">
+<div><p>Based in Tampa, FL · Open to relocation across the US</p><a class="address" href="mailto:aayush.vermajobs@gmail.com">aayush.vermajobs@gmail.com</a></div>
+<div class="footlinks"><a href="https://github.com/aver81/">GitHub ↗</a><a href="https://www.linkedin.com/in/aayushverma1/">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<script>
+const toggle=document.querySelector('.expand');
+const jobs=[...document.querySelectorAll('#jobs details')];
+function sync(){
+ const all=jobs.every(job=>job.open);
+ toggle.setAttribute('aria-expanded',String(all));
+ toggle.querySelector('span').textContent=all?'Collapse all':'Expand all';
+}
+toggle.addEventListener('click',()=>{
+ const open=!jobs.every(job=>job.open);
+ for(const job of jobs)job.open=open;
+ sync();
+});
+for(const job of jobs)job.addEventListener('toggle',sync);
+// Draw a deterministic ink landscape once per viewport size.
+const surface=document.querySelector('canvas');
+const ink=surface.getContext('2d');
+function landscape(){
+ const W=surface.clientWidth,H=surface.clientHeight;
+ if(!W||!H)return;
+ const scale=Math.min(devicePixelRatio||1,2,2600/W);
+ surface.width=Math.round(W*scale);surface.height=Math.round(H*scale);
+ ink.setTransform(scale,0,0,scale,0,0);
+ let seed=2026;
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ const n=Array.from({length:4096},()=>random()-.5);
+ function noise(x){
+  const i=Math.floor(x),t=x-i;
+  return n[i&4095]*(1-t)+n[(i+1)&4095]*t;
+ }
+ function rough(x){
+  return noise(x)*.52+noise(x*2.13)*.29+noise(x*4.5)*.16+noise(x*9)*.09+noise(x*20)*.055+noise(x*46)*.03+noise(x*97)*.017;
+ }
+ const small=W<760;
+ const sx=small?.77:.804,sy=small?.235:.258;
+ const r=Math.min(W*(small?.089:.049),H*.122);
+ const bg=ink.createLinearGradient(0,0,0,H);
+ bg.addColorStop(0,'#e3efec');bg.addColorStop(.5,'#fff5dc');bg.addColorStop(1,'#e6e7d0');
+ ink.fillStyle=bg;ink.fillRect(0,0,W,H);
+ ink.fillStyle='#ee7047';ink.beginPath();ink.arc(W*sx,H*sy,r,0,Math.PI*2);ink.fill();
+ for(let i=0;i<90;i++){
+  const x=random()*W,y=(.16+random()*.38)*H;
+  ink.fillStyle='rgba(255,250,229,'+random()*.35+')';
+  ink.fillRect(x,y,random()*W*.14,random()*1.8);
+ }
+ const ranges=[
+ [[.6,.55,.56,.49,.53,.38,.45,.31,.42,.36,.27,.35,.4,.32,.28,.34,.24],'#abc6cd','#eaf0e6',.16],
+ [[.75,.62,.65,.59,.55,.55,.5,.48,.41,.46,.39,.35,.44,.49,.39,.34,.31],'#739eb5','#eef2e3',.19],
+ [[.8,.76,.68,.7,.61,.65,.61,.56,.53,.43,.31,.39,.54,.5,.46,.38,.41],'#4079a0','#d9e6df',.23],
+ [[.9,.82,.83,.76,.78,.68,.63,.64,.61,.64,.59,.55,.46,.39,.26,.37,.43],'#235982','#b6cfd1',.19],
+ [[.95,.96,.92,.86,.82,.78,.76,.66,.6,.65,.71,.69,.62,.55,.57,.5,.46],'#17476b','#91b6c5',.12],
+ [[1.05,1,.99,.91,.9,.93,.85,.8,.76,.82,.84,.76,.73,.68,.63,.6,.52],'#0e375b','#497c90',.075],
+ [[1,1,1,.97,.96,.95,.96,.93,.92,.88,.89,.86,.83,.76,.73,.68,.65],'#0b2846','#102f4a',.055]
+ ];
+ function tree(x,y,size){
+  ink.beginPath();ink.moveTo(x,y-size);
+  for(let side of [-1,1]){
+   for(let j=0;j<10;j++){
+    let f=(side<0?j+1:10-j)/10;
+    ink.lineTo(x+side*size*f*(.08+random()*.12),y-size*(1-f));
+    ink.lineTo(x+side*size*f*.044,y-size*(1-f+.045));
+   }
+   if(side<0)ink.lineTo(x,y+2);
+  }
+  ink.fill();
+ }
+ ranges.forEach(([points,color,haze,amplitude],row)=>{
+  const shift=row*98.38;
+  function height(u){
+   const X=Math.min(15.9999,Math.max(0,u*16)),j=Math.floor(X);
+   return H*(points[j]+(points[j+1]-points[j])*(X-j)+rough(u*27+shift)*amplitude);
+  }
+  const shade=ink.createLinearGradient(0,H*(.16+row*.085),0,H*(.54+row*.09));
+  shade.addColorStop(0,color);shade.addColorStop(.45,color);shade.addColorStop(1,haze);
+  ink.fillStyle=shade;
+  ink.beginPath();ink.moveTo(0,H);
+  for(let x=0;x<=W;x+=.5)ink.lineTo(x,height(x/W));
+  ink.lineTo(W,H);ink.fill();
+  if(row<5){
+   // Fine broken ridges follow the slopes down into the mist.
+   for(let x=0;x<W;x+=.72){
+    const u=x/W,y=height(u),slope=(height(u+.003)-height(u-.003))/H;
+    const v=noise(u*77+shift),light=slope<0;
+    ink.strokeStyle=light?'rgba(255,250,224,'+(.06+random()*.36)+')':'rgba(10,48,88,'+random()*.19+')';
+    ink.lineWidth=.45+random()*1.1;
+    const len=H*(.06+.13*random())*(.63+v);
+    ink.beginPath();ink.moveTo(x,y+random()*3);
+    for(let k=1;k<12;k++){
+     let dy=len*k/12;
+     ink.lineTo(x+dy*(.55+v*.75)+noise(k*.37+u*132)*k*.73,y+dy);
+    }
+    ink.stroke();
+   }
+  }
+  if(row>=4){
+   for(let x=0;x<W;x+=.8+random()*2.3){
+    const size=(row===4?7:row===5?21:57)*(.15+random()**2)*Math.min(1,H/490);
+    tree(x,height(x/W)+3,size);
+   }
+  }
+ });
+ ink.strokeStyle='#143759';ink.lineCap='round';
+ for(const [ox,oy,z] of [[-.13,-.057,8],[-.112,-.025,5],[-.16,-.015,6],[-.09,-.077,4]]){
+  const x=(sx+ox)*W,y=(sy+oy)*H,b=z*(small?.67:1);
+  ink.lineWidth=b*.17;ink.beginPath();ink.moveTo(x-b,y-b*.32);
+  ink.quadraticCurveTo(x-b*.3,y-b*.28,x,y+b*.25);ink.quadraticCurveTo(x+b*.4,y-b*.55,x+b,y-b*.67);ink.stroke();
+ }
+ const pixels=ink.getImageData(0,0,surface.width,surface.height);
+ const data=pixels.data;
+ for(let i=0;i<data.length;i+=4){
+  const noiseValue=(random()-.5)*25;
+  for(let j=i;j<i+3;j++)data[j]+=noiseValue;
+ }
+ ink.putImageData(pixels,0,0);
+}
+if(ink){landscape();let delay;new ResizeObserver(()=>{clearTimeout(delay);delay=setTimeout(landscape,150)}).observe(surface)}
+</script>
 </body>
 </html>
